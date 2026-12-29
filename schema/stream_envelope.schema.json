@@ -6,7 +6,6 @@
   "type": "object",
   "additionalProperties": true,
   "required": [
-    "schema_version",
     "message"
   ],
   "properties": {

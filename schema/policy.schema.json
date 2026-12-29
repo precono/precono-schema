@@ -5,9 +5,6 @@
   "description": "A portable, model-aware policy document: filter levels, routing to sinks, CI severity escalation, expiring suppressions, deterministic sampling and a per-run budget.",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "schema_version"
-  ],
   "properties": {
     "schema_version": {
       "type": "string",
