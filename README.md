@@ -1,7 +1,7 @@
 # Precono schema
 
 The single source of truth for **Precono** — the shared core data model for
-harmonized diagnostics and logging channels across the Metanorma stack.
+harmonized diagnostics and logging channels in multi-library toolchains.
 
 Schema version: **0.1.0** (SemVer, draft 2020-12 JSON Schema).
 
@@ -19,7 +19,7 @@ Schema version: **0.1.0** (SemVer, draft 2020-12 JSON Schema).
 | `schema/dictionary.json` | Shared diagnostic-code dictionary, namespaced per library. |
 | `schema/profile.schema.json` | Metaschema for per-library profile fragments. |
 | `schema/dictionary.schema.json` | Metaschema for the shared dictionary. |
-| `profiles/*.json` | Profile fragments (`example`, `relaton`, `metanorma`). |
+| `profiles/*.json` | Profile fragments (`example`, `acme`, `globex`). |
 | `profiles/README.md` | Profile and extension mechanism. |
 | `scripts/validate_schema.rb` | Self-contained validator (Ruby stdlib only). |
 
@@ -39,8 +39,8 @@ codes match the shared dictionary entry-for-entry.
 ## Consuming the schema
 
 - Runtimes (`precono-rs`, `precono-ruby`, `precono-python`, `precono-ts`)
-  include this repository as a `schema/` submodule and load `schema/*.json` for
-  validation and enum values.
+  include this repository as a `precono-schema/` submodule and load
+  `precono-schema/schema/*.json` for validation and enum values.
 - Conformance vectors live in
   [`precono/precono-testsuite`](https://github.com/precono/precono-testsuite).
 - Prose specifications live in

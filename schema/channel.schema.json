@@ -16,7 +16,7 @@
     "name": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
-      "description": "Dot-namespaced channel name owned by a profile, e.g. metanorma.compile."
+      "description": "Dot-namespaced channel name owned by a profile, e.g. globex.compile."
     },
     "level": {
       "enum": ["trace", "debug", "info", "warn", "error", "fatal"],

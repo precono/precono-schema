@@ -17,7 +17,7 @@
   },
   "profiles": [
     "profiles/example.json",
-    "profiles/metanorma.json",
-    "profiles/relaton.json"
+    "profiles/globex.json",
+    "profiles/acme.json"
   ]
 }

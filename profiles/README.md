@@ -10,7 +10,7 @@ A profile declares:
 | `source` | The value the library puts in `Diagnostic.source` / `Channel.source`. |
 | `schema_version` | The Precono schema version the profile targets (SemVer). |
 | `profile_version` | SemVer of the profile itself (optional, default `0.1.0`). |
-| `code_prefixes` | Diagnostic-code prefixes the library owns (e.g. `RELATON_`). Extends the implicit `SOURCE` uppercased plus `_` prefix. |
+| `code_prefixes` | Diagnostic-code prefixes the library owns (e.g. `ACME_`). Extends the implicit `SOURCE` uppercased plus `_` prefix. |
 | `codes` | Diagnostic-code dictionary entries owned by the library (same entry shape as `schema/dictionary.json`). |
 | `extensions` | Namespaced extension attributes the library may place in `metadata`. |
 | `channels` | Channels (dot-namespaced names) the library declares and emits on. |
@@ -23,8 +23,8 @@ Extension attributes are carried in the `metadata` map of a `Diagnostic` (and in
 ```json
 {
   "metadata": {
-    "relaton.bibitem_id": "ISO 12345",
-    "metanorma.document_type": "article"
+    "acme.record_id": "ISO 12345",
+    "globex.document_type": "article"
   }
 }
 ```
@@ -33,7 +33,7 @@ Each profile declares the extension attributes it owns in `extensions`:
 
 ```json
 "extensions": {
-  "relaton.bibitem_id": {
+  "acme.record_id": {
     "type": "string",
     "description": "Identifier of the bibliographic item being processed.",
     "applies_to": ["Diagnostic", "LogEvent"]

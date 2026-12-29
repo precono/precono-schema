@@ -16,7 +16,7 @@
     "code": {
       "type": "string",
       "pattern": "^[A-Z][A-Z0-9_]*$",
-      "description": "Namespaced diagnostic code, e.g. RELATON_PARSE_ERROR. The namespace prefix is owned by the emitting library's profile."
+      "description": "Namespaced diagnostic code, e.g. ACME_PARSE_ERROR. The namespace prefix is owned by the emitting library's profile."
     },
     "severity": {
       "enum": ["error", "warning", "info", "hint"],
@@ -29,7 +29,7 @@
     "source": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9_]*$",
-      "description": "Library that emitted the diagnostic, e.g. relaton, metanorma."
+      "description": "Library that emitted the diagnostic, e.g. acme, globex."
     },
     "status": {
       "enum": ["open", "resolved", "suppressed"],
@@ -75,7 +75,7 @@
     "metadata": {
       "type": "object",
       "additionalProperties": true,
-      "description": "Extension attributes namespaced by profile, e.g. relaton.bibitem_id. Free-form map; namespaced keys are checked against registered profiles."
+      "description": "Extension attributes namespaced by profile, e.g. acme.record_id. Free-form map; namespaced keys are checked against registered profiles."
     },
     "unmapped": {
       "type": "object",

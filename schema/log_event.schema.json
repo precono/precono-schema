@@ -21,7 +21,7 @@
     "channel": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
-      "description": "Dot-namespaced channel name, e.g. relaton.parse."
+      "description": "Dot-namespaced channel name, e.g. acme.parse."
     },
     "level": {
       "enum": ["trace", "debug", "info", "warn", "error", "fatal"],

@@ -10,13 +10,13 @@
       "source": "example",
       "default_severity": "info",
       "summary": "A generic informational diagnostic emitted by the example library.",
-      "doc_url": "https://github.com/precono/docs"
+      "doc_url": "https://www.precono.org/docs/"
     },
     "EXAMPLE_INPUT_INVALID": {
       "source": "example",
       "default_severity": "error",
       "summary": "The example library rejected its input.",
-      "doc_url": "https://github.com/precono/docs"
+      "doc_url": "https://www.precono.org/docs/"
     }
   },
   "extensions": {
