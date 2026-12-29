@@ -1,10 +1,12 @@
 {
   "profile": "moxml",
-  "profile_version": "0.2.0",
-  "schema_version": "0.2.0",
+  "profile_version": "0.3.0",
+  "schema_version": "0.3.0",
   "source": "moxml",
   "description": "Moxml — a unified XML manipulation library covering multiple parser engines (leptris, nokogiri, rexml, libxml).",
-  "code_prefixes": ["MOXML_"],
+  "code_prefixes": [
+    "MOXML_"
+  ],
   "codes": {
     "MOXML_ADAPTER_DEPRECATED": {
       "source": "moxml",
@@ -29,7 +31,10 @@
     "moxml.adapter": {
       "type": "string",
       "description": "Adapter name involved in the diagnostic, e.g. \"leptris\".",
-      "applies_to": ["Diagnostic", "LogEvent"]
+      "applies_to": [
+        "Diagnostic",
+        "LogEvent"
+      ]
     }
   },
   "channels": [

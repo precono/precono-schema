@@ -1,10 +1,12 @@
 {
   "profile": "pubid",
-  "profile_version": "0.2.0",
-  "schema_version": "0.2.0",
+  "profile_version": "0.3.0",
+  "schema_version": "0.3.0",
   "source": "pubid",
   "description": "Pubid — parsing and generating international publication identifiers (PubIDs).",
-  "code_prefixes": ["PUBID_"],
+  "code_prefixes": [
+    "PUBID_"
+  ],
   "codes": {
     "PUBID_VOLUME_MISMATCH": {
       "source": "pubid",
@@ -23,7 +25,10 @@
     "pubid.flavor": {
       "type": "string",
       "description": "Flavor name involved in the diagnostic or event, e.g. \"oiml\".",
-      "applies_to": ["Diagnostic", "LogEvent"]
+      "applies_to": [
+        "Diagnostic",
+        "LogEvent"
+      ]
     }
   },
   "channels": [

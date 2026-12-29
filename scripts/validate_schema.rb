@@ -23,7 +23,7 @@ module SchemaCheck
 
   # Minimal JSON Schema (2020-12) validator covering the keyword subset used by
   # Precono schemas: $ref (file), type, required, properties,
-  # additionalProperties, items, enum, pattern, minLength, minimum,
+  # additionalProperties, items, enum, pattern, minLength, minimum, maximum,
   # minProperties, format (date-time).
   class SubsetValidator
     def initialize(schema_dir)
@@ -78,6 +78,10 @@ module SchemaCheck
 
       if (value.is_a?(Integer) || value.is_a?(Float)) && schema["minimum"] && value < schema["minimum"]
         errors << [pointer, "minimum"]
+      end
+
+      if (value.is_a?(Integer) || value.is_a?(Float)) && schema["maximum"] && value > schema["maximum"]
+        errors << [pointer, "maximum"]
       end
 
       errors
@@ -237,7 +241,7 @@ module SchemaCheck
         unless context["precono"] == expected_namespace
           fail!(failures, "vocabulary context: precono prefix #{context['precono'].inspect} != #{expected_namespace}")
         end
-        %w[severity level status].each do |term|
+        %w[severity level status classification applicability].each do |term|
           entry = context[term]
           next if entry.is_a?(Hash) && entry["@type"] == "@vocab"
 
@@ -256,7 +260,7 @@ module SchemaCheck
         fail!(failures, "vocabulary ontology: missing @graph")
       else
         ids = graph.filter_map { |node| node["@id"] if node.is_a?(Hash) }
-        %w[Diagnostic Location Channel LogEvent Diagnostics].each do |klass|
+        %w[Diagnostic Location Channel LogEvent Diagnostics StreamEnvelope].each do |klass|
           candidates = ["precono:#{klass}", "#{expected_namespace}#{klass}"]
           unless ids.any? { |id| candidates.include?(id) }
             fail!(failures, "vocabulary ontology: missing class precono:#{klass}")
@@ -284,7 +288,7 @@ module SchemaCheck
     enums_doc = JSON.parse(File.read(enums_path))
     fail!(failures, "enums.json: $id #{enums_doc['$id'].inspect} != #{expected_id_prefix}enums.json") unless enums_doc["$id"] == "#{expected_id_prefix}enums.json"
     enums = enums_doc["enums"]
-    %w[severity level status].each do |enum_name|
+    %w[severity level status classification applicability].each do |enum_name|
       values = enums.dig(enum_name, "values")
       unless values.is_a?(Array) && !values.empty? && values.all? { |v| v.is_a?(String) }
         fail!(failures, "enums: #{enum_name}.values must be a non-empty array of strings")
@@ -296,6 +300,8 @@ module SchemaCheck
     severity_values = enums.dig("severity", "values")
     level_values = enums.dig("level", "values")
     status_values = enums.dig("status", "values")
+    classification_values = enums.dig("classification", "values")
+    applicability_values = enums.dig("applicability", "values")
 
     enum_checks = [
       ["diagnostic", schemas.dig("diagnostic", "properties", "severity", "enum"), severity_values],
@@ -307,6 +313,17 @@ module SchemaCheck
       ["profile", schemas.dig("profile", "properties", "channels", "items", "properties", "level", "enum"), level_values],
       ["dictionary", schemas.dig("dictionary", "properties", "codes", "additionalProperties", "properties",
                                  "default_severity", "enum"), severity_values],
+      ["diagnostic", schemas.dig("diagnostic", "properties", "classification", "enum"), classification_values],
+      ["channel", schemas.dig("channel", "properties", "classification", "enum"), classification_values],
+      ["log_event", schemas.dig("log_event", "properties", "classification", "enum"), classification_values],
+      ["profile", schemas.dig("profile", "properties", "extensions", "additionalProperties", "properties",
+                              "classification", "enum"), classification_values],
+      ["profile", schemas.dig("profile", "properties", "channels", "items", "properties", "classification", "enum"),
+       classification_values],
+      ["diagnostic", schemas.dig("diagnostic", "properties", "fix", "properties", "applicability", "enum"),
+       applicability_values],
+      ["policy", schemas.dig("policy", "properties", "escalations", "items", "properties", "severity", "enum"),
+       severity_values],
     ]
     enum_checks.each do |schema_name, actual, expected|
       next if actual == expected
@@ -344,6 +361,30 @@ module SchemaCheck
     fail!(failures, "dictionary schema_version != manifest #{version.inspect}") unless dictionary["schema_version"] == version
     unless dictionary["$id"] == "#{expected_id_prefix}dictionary.json"
       fail!(failures, "dictionary.json: $id #{dictionary['$id'].inspect} != #{expected_id_prefix}dictionary.json")
+    end
+
+    # --- Code lifecycle: aliases and replacement must not collide ---------
+    code_keys = (dictionary["codes"] || {}).keys
+    seen_aliases = {}
+    (dictionary["codes"] || {}).each do |code, entry|
+      next unless entry.is_a?(Hash)
+
+      replacement = entry["replacement"]
+      if replacement.is_a?(String) && !code_keys.include?(replacement)
+        fail!(failures, "dictionary.json: code #{code} replacement #{replacement} is not a declared code")
+      end
+      Array(entry["aliases"]).each do |ali|
+        next unless ali.is_a?(String)
+
+        if code_keys.include?(ali) && ali != code
+          fail!(failures, "dictionary.json: alias #{ali} of #{code} collides with a declared code")
+        end
+        if seen_aliases.key?(ali) && seen_aliases[ali] != code
+          fail!(failures, "dictionary.json: alias #{ali} is claimed by #{seen_aliases[ali]} and #{code}")
+        else
+          seen_aliases[ali] = code
+        end
+      end
     end
 
     profiles_by_source = profiles.values.group_by { |p| p["source"] }

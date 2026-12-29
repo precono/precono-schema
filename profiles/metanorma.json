@@ -1,7 +1,7 @@
 {
   "profile": "metanorma",
-  "profile_version": "0.2.0",
-  "schema_version": "0.2.0",
+  "profile_version": "0.3.0",
+  "schema_version": "0.3.0",
   "source": "metanorma",
   "description": "Metanorma document compilation and validation.",
   "code_prefixes": [
@@ -30,47 +30,65 @@
     "metanorma.stage": {
       "type": "string",
       "description": "Processing stage the diagnostic belongs to.",
-      "applies_to": ["Diagnostic"]
+      "applies_to": [
+        "Diagnostic"
+      ]
     },
     "metanorma.rule_id": {
       "type": "string",
       "description": "Original Metanorma diagnostic rule id.",
-      "applies_to": ["Diagnostic"]
+      "applies_to": [
+        "Diagnostic"
+      ]
     },
     "metanorma.policy": {
       "type": "string",
       "description": "Resolved diagnostic policy.",
-      "applies_to": ["Diagnostic"]
+      "applies_to": [
+        "Diagnostic"
+      ]
     },
     "metanorma.message_ref": {
       "type": "string",
       "description": "Legacy message-table reference of the rule.",
-      "applies_to": ["Diagnostic"]
+      "applies_to": [
+        "Diagnostic"
+      ]
     },
     "metanorma.channel": {
       "type": "string",
       "description": "Rule channel the diagnostic belongs to.",
-      "applies_to": ["Diagnostic"]
+      "applies_to": [
+        "Diagnostic"
+      ]
     },
     "metanorma.phase": {
       "type": "string",
       "description": "Compile phase name.",
-      "applies_to": ["LogEvent"]
+      "applies_to": [
+        "LogEvent"
+      ]
     },
     "metanorma.duration_ms": {
       "type": "number",
       "description": "Phase duration in milliseconds.",
-      "applies_to": ["LogEvent"]
+      "applies_to": [
+        "LogEvent"
+      ]
     },
     "metanorma.completed": {
       "type": "boolean",
       "description": "Whether the phase completed without raising.",
-      "applies_to": ["LogEvent"]
+      "applies_to": [
+        "LogEvent"
+      ]
     },
     "metanorma.source": {
       "type": "string",
       "description": "Source document name.",
-      "applies_to": ["LogEvent"]
+      "applies_to": [
+        "LogEvent"
+      ]
     }
   },
   "context": {

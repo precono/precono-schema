@@ -1,10 +1,12 @@
 {
   "profile": "relaton",
-  "profile_version": "0.2.0",
-  "schema_version": "0.2.0",
+  "profile_version": "0.3.0",
+  "schema_version": "0.3.0",
   "source": "relaton",
   "description": "Relaton — bibliographic references to technical standards: identifier parsing, fetching from data sources, and scraping of standards-body web sites.",
-  "code_prefixes": ["RELATON_"],
+  "code_prefixes": [
+    "RELATON_"
+  ],
   "codes": {
     "RELATON_PUBID": {
       "source": "relaton",
@@ -23,7 +25,10 @@
     "relaton.flavor": {
       "type": "string",
       "description": "Relaton flavor that emitted the diagnostic or event, e.g. iso, gb, iec.",
-      "applies_to": ["Diagnostic", "LogEvent"]
+      "applies_to": [
+        "Diagnostic",
+        "LogEvent"
+      ]
     }
   },
   "context": {

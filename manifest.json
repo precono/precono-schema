@@ -1,6 +1,6 @@
 {
   "name": "precono",
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "json_schema_draft": "https://json-schema.org/draft/2020-12/schema",
   "schemas": {
     "diagnostic": "schema/diagnostic.schema.json",
@@ -9,10 +9,13 @@
     "log_event": "schema/log_event.schema.json",
     "diagnostics": "schema/diagnostics.schema.json",
     "profile": "schema/profile.schema.json",
-    "dictionary": "schema/dictionary.schema.json"
+    "dictionary": "schema/dictionary.schema.json",
+    "provenance": "schema/provenance.schema.json",
+    "stream_envelope": "schema/stream_envelope.schema.json",
+    "policy": "schema/policy.schema.json"
   },
   "vocabulary": {
-    "namespace": "https://precono.org/ns/0.2#",
+    "namespace": "https://precono.org/ns/0.3#",
     "context": "vocabulary/context.jsonld",
     "ontology": "vocabulary/ontology.jsonld",
     "ontology_turtle": "vocabulary/ontology.ttl",
