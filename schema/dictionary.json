@@ -236,6 +236,84 @@
       "default_severity": "warning",
       "summary": "An STS document's front carries no iso-meta; source_ref is unavailable for its terms.",
       "doc_url": "https://www.precono.org/docs/"
+    },
+    "LUTAML_DEPRECATION": {
+      "source": "lutaml",
+      "default_severity": "warning",
+      "summary": "A deprecated LutaML API or option was used.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "LUTAML_WARNING": {
+      "source": "lutaml",
+      "default_severity": "warning",
+      "summary": "A LutaML warning emitted through the library logger or a generic warning site.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "LUTAML_AMBIGUOUS_MAPPING": {
+      "source": "lutaml",
+      "default_severity": "warning",
+      "summary": "An attribute alias, attribute, or mapping rule is ambiguous; no value is bound.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "LUTAML_PARSE_WARNING": {
+      "source": "lutaml",
+      "default_severity": "warning",
+      "summary": "Part of an input stream could not be parsed and was skipped.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "LUTAML_NATIVE_FALLBACK": {
+      "source": "lutaml",
+      "default_severity": "warning",
+      "summary": "The native emission or key-value lane fell back to the Ruby/DOM lane.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "LUTAML_STORE_WARNING": {
+      "source": "lutaml",
+      "default_severity": "warning",
+      "summary": "A store or package transport operation reported a non-fatal error.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "LUTAML_SCHEMA_WARNING": {
+      "source": "lutaml",
+      "default_severity": "warning",
+      "summary": "An XSD schema assembly or validation warning.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "LUTAML_REGISTRATION_WARNING": {
+      "source": "lutaml",
+      "default_severity": "warning",
+      "summary": "A format or type registration was repeated or overwritten.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "MOXML_ADAPTER_DEPRECATED": {
+      "source": "moxml",
+      "default_severity": "warning",
+      "summary": "A deprecated adapter was selected; guidance points at the governed adapter matrix.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "MOXML_ADAPTER_FALLBACK": {
+      "source": "moxml",
+      "default_severity": "warning",
+      "summary": "The preferred leptris adapter is installed but unusable, so another adapter handles the operation.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "MOXML_ENTITY_LOAD_NOOP": {
+      "source": "moxml",
+      "default_severity": "warning",
+      "summary": "EntityRegistry#load_html5/load_mathml/load_iso/load_all is a no-op because every entity set loads during initialize.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "PUBID_VOLUME_MISMATCH": {
+      "source": "pubid",
+      "default_severity": "warning",
+      "summary": "The OIML Bulletin citation volume (roman numeral) disagrees with the volume implied by the article_id year.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "PUBID_EXPORT_WARNING": {
+      "source": "pubid",
+      "default_severity": "warning",
+      "summary": "A flavor failed to export and was skipped.",
+      "doc_url": "https://www.precono.org/docs/"
     }
   }
 }
