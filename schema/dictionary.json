@@ -128,6 +128,114 @@
       "default_severity": "warning",
       "summary": "A GB CCS code has no entry in the ISO ICS list; its ICS description was not populated.",
       "doc_url": "https://www.precono.org/docs/"
+    },
+    "PLURIMATH_DEPRECATION": {
+      "source": "plurimath",
+      "default_severity": "warning",
+      "summary": "A deprecated Plurimath feature or interface was used.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "PLURIMATH_SHAREABLE_METHOD_FALLBACK": {
+      "source": "plurimath",
+      "default_severity": "warning",
+      "summary": "A method's defining Proc could not be made Ractor-shareable; the method was defined for the main Ractor only.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "PLURIMATH_CLI_ERROR": {
+      "source": "plurimath",
+      "default_severity": "error",
+      "summary": "The Plurimath command line rejected the input or options.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "KALEIDL_UNREACHABLE_INSTANCE": {
+      "source": "kaleidl",
+      "default_severity": "warning",
+      "summary": "A profile instance is not reachable from the label style.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "KALEIDL_CONTEXT_WITHOUT_LABELLER": {
+      "source": "kaleidl",
+      "default_severity": "warning",
+      "summary": "A label context has no labeller.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "KALEIDL_LABELLER_WITHOUT_TEMPLATE": {
+      "source": "kaleidl",
+      "default_severity": "warning",
+      "summary": "A labeller has no label template.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "KALEIDL_DUPLICATE_LABELLER_ID": {
+      "source": "kaleidl",
+      "default_severity": "warning",
+      "summary": "More than one labeller shares the same model id.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "KALEIDL_SEQUENCE_SHADOWS_BUILTIN": {
+      "source": "kaleidl",
+      "default_severity": "warning",
+      "summary": "A profile sequence shadows a built-in MN 112 sequence.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "KALEIDL_NO_PROFILE_ATTRIBUTE": {
+      "source": "kaleidl",
+      "default_severity": "warning",
+      "summary": "The Asciidoctor document names no kaleidl-profile attribute; numbering is left to Asciidoctor.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "KALEIDL_PROFILE_INVALID": {
+      "source": "kaleidl",
+      "default_severity": "error",
+      "summary": "A profile could not be loaded or validated.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "KALEIDL_CLI_ERROR": {
+      "source": "kaleidl",
+      "default_severity": "error",
+      "summary": "The kaleidl command line rejected the request.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "GLOSSARIST_FILE_UNPARSEABLE": {
+      "source": "glossarist",
+      "default_severity": "warning",
+      "summary": "A concept file could not be parsed and was skipped while loading the dataset.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "GLOSSARIST_DUPLICATE_GROUPED_FILE": {
+      "source": "glossarist",
+      "default_severity": "warning",
+      "summary": "A grouped concepts file duplicates split concept/ + localized_concept/ entries and was ignored.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "GLOSSARIST_DEPRECATED_XREF": {
+      "source": "glossarist",
+      "default_severity": "warning",
+      "summary": "The legacy <<target>> cross-reference syntax was used instead of a {{...}} mention.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "GLOSSARIST_DEPRECATED_CONSTANT": {
+      "source": "glossarist",
+      "default_severity": "warning",
+      "summary": "A deprecated Glossarist constant name was referenced.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "GLOSSARIST_DEPRECATED_CLASS": {
+      "source": "glossarist",
+      "default_severity": "warning",
+      "summary": "A deprecated Glossarist class was instantiated.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "GLOSSARIST_UNKNOWN_COMPILED_FORMAT": {
+      "source": "glossarist",
+      "default_severity": "warning",
+      "summary": "A requested compiled format is unknown and was skipped when packaging a .gcr archive.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "GLOSSARIST_STS_NO_ISO_META": {
+      "source": "glossarist",
+      "default_severity": "warning",
+      "summary": "An STS document's front carries no iso-meta; source_ref is unavailable for its terms.",
+      "doc_url": "https://www.precono.org/docs/"
     }
   }
 }

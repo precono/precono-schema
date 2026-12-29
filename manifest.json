@@ -19,6 +19,9 @@
     "profiles/example.json",
     "profiles/globex.json",
     "profiles/acme.json",
-    "profiles/relaton.json"
+    "profiles/relaton.json",
+    "profiles/plurimath.json",
+    "profiles/kaleidl.json",
+    "profiles/glossarist.json"
   ]
 }
