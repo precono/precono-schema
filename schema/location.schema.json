@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://precono.org/schema/0.1/location.schema.json",
+  "title": "Precono Location",
+  "description": "Where a diagnostic applies within a document or input. At least one locating attribute must be present.",
+  "type": "object",
+  "minProperties": 1,
+  "additionalProperties": true,
+  "properties": {
+    "document": {
+      "type": "string",
+      "description": "Document path or URI the diagnostic refers to."
+    },
+    "element_id": {
+      "type": "string",
+      "description": "Identifier of the element within the document."
+    },
+    "line": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "1-based line number."
+    },
+    "column": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "1-based column number."
+    },
+    "span": {
+      "type": "object",
+      "description": "Half-open character offset range [start, end) within the document text. Ranges with end < start are not meaningful.",
+      "required": ["start", "end"],
+      "additionalProperties": false,
+      "properties": {
+        "start": { "type": "integer", "minimum": 0 },
+        "end": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

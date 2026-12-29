@@ -1,0 +1,23 @@
+{
+  "name": "precono",
+  "schema_version": "0.1.0",
+  "json_schema_draft": "https://json-schema.org/draft/2020-12/schema",
+  "schemas": {
+    "diagnostic": "schema/diagnostic.schema.json",
+    "location": "schema/location.schema.json",
+    "channel": "schema/channel.schema.json",
+    "log_event": "schema/log_event.schema.json",
+    "diagnostics": "schema/diagnostics.schema.json",
+    "profile": "schema/profile.schema.json",
+    "dictionary": "schema/dictionary.schema.json"
+  },
+  "vocabulary": {
+    "enums": "schema/enums.json",
+    "dictionary": "schema/dictionary.json"
+  },
+  "profiles": [
+    "profiles/example.json",
+    "profiles/metanorma.json",
+    "profiles/relaton.json"
+  ]
+}

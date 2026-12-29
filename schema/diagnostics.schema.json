@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://precono.org/schema/0.1/diagnostics.schema.json",
+  "title": "Precono Diagnostics",
+  "description": "A collection of Diagnostic messages exchanged as one payload.",
+  "type": "object",
+  "required": ["diagnostics"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "default": "0.1.0",
+      "description": "SemVer of the Precono schema this payload conforms to."
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": { "$ref": "diagnostic.schema.json" },
+      "description": "The diagnostics in this payload."
+    },
+    "unmapped": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Unknown fields preserved verbatim from a newer emitter. Runtimes merge parsed unknown top-level fields into this map and write its entries back as top-level fields on serialization."
+    }
+  }
+}

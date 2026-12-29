@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://precono.org/schema/0.1/diagnostic.schema.json",
+  "title": "Precono Diagnostic",
+  "description": "A single diagnostic message (error, warning, info or hint) emitted as API data by a Precono producer library.",
+  "type": "object",
+  "required": ["code", "severity", "message", "source"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "default": "0.1.0",
+      "description": "SemVer of the Precono schema this message conforms to. Optional on input; runtimes materialise the default."
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$",
+      "description": "Namespaced diagnostic code, e.g. RELATON_PARSE_ERROR. The namespace prefix is owned by the emitting library's profile."
+    },
+    "severity": {
+      "enum": ["error", "warning", "info", "hint"],
+      "description": "Severity of the diagnostic."
+    },
+    "message": {
+      "type": "string",
+      "description": "Human-readable message text."
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Library that emitted the diagnostic, e.g. relaton, metanorma."
+    },
+    "status": {
+      "enum": ["open", "resolved", "suppressed"],
+      "description": "Optional lifecycle status of the diagnostic."
+    },
+    "location": {
+      "$ref": "location.schema.json"
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Additional free-text notes."
+    },
+    "related": {
+      "type": "array",
+      "description": "Other diagnostics related to this one.",
+      "items": {
+        "type": "object",
+        "required": ["code"],
+        "additionalProperties": true,
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$",
+            "description": "Diagnostic code of the related diagnostic."
+          },
+          "message": {
+            "type": "string",
+            "description": "Optional human-readable message for the related diagnostic."
+          },
+          "location": {
+            "$ref": "location.schema.json",
+            "description": "Optional location of the related diagnostic."
+          }
+        }
+      }
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque identifier shared by diagnostics and log events from one operation."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Extension attributes namespaced by profile, e.g. relaton.bibitem_id. Free-form map; namespaced keys are checked against registered profiles."
+    },
+    "unmapped": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Unknown fields preserved verbatim from a newer emitter. Runtimes merge parsed unknown top-level fields into this map and write its entries back as top-level fields on serialization."
+    }
+  }
+}

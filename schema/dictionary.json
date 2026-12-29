@@ -1,0 +1,217 @@
+{
+  "$id": "https://precono.org/schema/0.1/dictionary.json",
+  "schema_version": "0.1.0",
+  "description": "Shared diagnostic-code dictionary for the Metanorma stack. Each code is namespaced by the library that owns it; every profile's codes are views of this dictionary.",
+  "codes": {
+    "EXAMPLE_NOTICE": {
+      "source": "example",
+      "default_severity": "info",
+      "summary": "A generic informational diagnostic emitted by the example library.",
+      "doc_url": "https://github.com/precono/docs"
+    },
+    "EXAMPLE_INPUT_INVALID": {
+      "source": "example",
+      "default_severity": "error",
+      "summary": "The example library rejected its input.",
+      "doc_url": "https://github.com/precono/docs"
+    },
+    "METANORMA_DOCUMENT_NOT_FOUND": {
+      "source": "metanorma",
+      "default_severity": "error",
+      "summary": "The requested document source file does not exist.",
+      "doc_url": "https://github.com/metanorma/metanorma"
+    },
+    "METANORMA_COMPILE_ERROR": {
+      "source": "metanorma",
+      "default_severity": "error",
+      "summary": "The document failed to compile.",
+      "doc_url": "https://github.com/metanorma/metanorma"
+    },
+    "METANORMA_UNSUPPORTED_FLAVOR": {
+      "source": "metanorma",
+      "default_severity": "error",
+      "summary": "The requested Metanorma flavor is not installed or not recognized.",
+      "doc_url": "https://github.com/metanorma/metanorma"
+    },
+    "METANORMA_DEPRECATED_OPTION": {
+      "source": "metanorma",
+      "default_severity": "warning",
+      "summary": "A configuration option is deprecated.",
+      "doc_url": "https://github.com/metanorma/metanorma"
+    },
+    "ISO_MISSING_TITLE": {
+      "source": "metanorma",
+      "default_severity": "error",
+      "summary": "The document is missing its title.",
+      "doc_url": "https://github.com/metanorma/metanorma-iso"
+    },
+    "ISO_XREF_UNRESOLVED": {
+      "source": "metanorma",
+      "default_severity": "warning",
+      "summary": "A cross-reference target could not be resolved.",
+      "doc_url": "https://github.com/metanorma/metanorma-iso"
+    },
+    "ISO_INVALID_DATE": {
+      "source": "metanorma",
+      "default_severity": "warning",
+      "summary": "A date value does not conform to the ISO date format.",
+      "doc_url": "https://github.com/metanorma/metanorma-iso"
+    },
+    "STANDOC_XREF_UNRESOLVED": {
+      "source": "metanorma",
+      "default_severity": "warning",
+      "summary": "The Standoc structure validator found an unresolved cross-reference.",
+      "doc_url": "https://github.com/metanorma/standoc"
+    },
+    "STANDOC_BIBDATA_MISSING": {
+      "source": "metanorma",
+      "default_severity": "error",
+      "summary": "The document has no bibliographic data block.",
+      "doc_url": "https://github.com/metanorma/standoc"
+    },
+    "STANDOC_DUPLICATE_ANCHOR": {
+      "source": "metanorma",
+      "default_severity": "warning",
+      "summary": "An element identifier is used more than once.",
+      "doc_url": "https://github.com/metanorma/standoc"
+    },
+    "GB_HEADER_INVALID": {
+      "source": "metanorma",
+      "default_severity": "error",
+      "summary": "The GB standard header block is missing or malformed.",
+      "doc_url": "https://github.com/metanorma/metanorma-gb"
+    },
+    "GB_NORMATIVE_REF_MISSING": {
+      "source": "metanorma",
+      "default_severity": "warning",
+      "summary": "A normative reference required by GB/T 1.1 is missing.",
+      "doc_url": "https://github.com/metanorma/metanorma-gb"
+    },
+    "RELATON_PARSE_ERROR": {
+      "source": "relaton",
+      "default_severity": "error",
+      "summary": "Relaton could not parse the input document or record.",
+      "doc_url": "https://github.com/relaton/relaton"
+    },
+    "RELATON_FETCH_ERROR": {
+      "source": "relaton",
+      "default_severity": "error",
+      "summary": "Relaton could not fetch a bibliographic item from a data source.",
+      "doc_url": "https://github.com/relaton/relaton"
+    },
+    "RELATON_SCHEMA_INVALID": {
+      "source": "relaton",
+      "default_severity": "error",
+      "summary": "A Relaton record does not conform to its schema.",
+      "doc_url": "https://github.com/relaton/relaton"
+    },
+    "RELATON_ITEM_NOT_FOUND": {
+      "source": "relaton",
+      "default_severity": "warning",
+      "summary": "The requested bibliographic item could not be found.",
+      "doc_url": "https://github.com/relaton/relaton"
+    },
+    "RELATON_DUPLICATE_ITEM": {
+      "source": "relaton",
+      "default_severity": "warning",
+      "summary": "More than one bibliographic item matches the same identifier.",
+      "doc_url": "https://github.com/relaton/relaton"
+    },
+    "KALEIDL_PROFILE_NOT_FOUND": {
+      "source": "kaleidl",
+      "default_severity": "error",
+      "summary": "The requested Kaleidl profile does not exist.",
+      "doc_url": "https://github.com/kaleidl/kaleidl"
+    },
+    "KALEIDL_PROFILE_INVALID": {
+      "source": "kaleidl",
+      "default_severity": "error",
+      "summary": "A Kaleidl profile fragment failed validation.",
+      "doc_url": "https://github.com/kaleidl/kaleidl"
+    },
+    "KALEIDL_TEMPLATE_RENDER_ERROR": {
+      "source": "kaleidl",
+      "default_severity": "error",
+      "summary": "A Kaleidl template failed to render.",
+      "doc_url": "https://github.com/kaleidl/kaleidl"
+    },
+    "PLURIMATH_PARSE_ERROR": {
+      "source": "plurimath",
+      "default_severity": "error",
+      "summary": "Plurimath could not parse the formula input.",
+      "doc_url": "https://github.com/plurimath/plurimath"
+    },
+    "PLURIMATH_UNSUPPORTED_FUNCTION": {
+      "source": "plurimath",
+      "default_severity": "warning",
+      "summary": "A formula uses a function Plurimath does not support.",
+      "doc_url": "https://github.com/plurimath/plurimath"
+    },
+    "GLOSSARIST_TERM_NOT_FOUND": {
+      "source": "glossarist",
+      "default_severity": "warning",
+      "summary": "A referenced glossary term is not defined.",
+      "doc_url": "https://github.com/glossarist/glossarist"
+    },
+    "GLOSSARIST_DUPLICATE_TERM": {
+      "source": "glossarist",
+      "default_severity": "warning",
+      "summary": "A glossary term is defined more than once.",
+      "doc_url": "https://github.com/glossarist/glossarist"
+    },
+    "MOXML_PARSE_ERROR": {
+      "source": "moxml",
+      "default_severity": "error",
+      "summary": "Moxml could not parse the XML input.",
+      "doc_url": "https://github.com/lutaml/moxml"
+    },
+    "MOXML_NAMESPACE_ERROR": {
+      "source": "moxml",
+      "default_severity": "error",
+      "summary": "An XML namespace prefix or URI could not be resolved.",
+      "doc_url": "https://github.com/lutaml/moxml"
+    },
+    "PUBID_INVALID_IDENTIFIER": {
+      "source": "pubid",
+      "default_severity": "error",
+      "summary": "The identifier does not conform to the publisher's format.",
+      "doc_url": "https://github.com/pubid/pubid"
+    },
+    "PUBID_UNKNOWN_PUBLISHER": {
+      "source": "pubid",
+      "default_severity": "error",
+      "summary": "No PubID grammar exists for the requested publisher.",
+      "doc_url": "https://github.com/pubid/pubid"
+    },
+    "PUBID_DUPLICATE_IDENTIFIER": {
+      "source": "pubid",
+      "default_severity": "warning",
+      "summary": "The same identifier is assigned to more than one document.",
+      "doc_url": "https://github.com/pubid/pubid"
+    },
+    "LUTAML_SERIALIZATION_ERROR": {
+      "source": "lutaml",
+      "default_severity": "error",
+      "summary": "Lutaml could not serialize a model.",
+      "doc_url": "https://github.com/lutaml/lutaml-model"
+    },
+    "LUTAML_MAPPING_ERROR": {
+      "source": "lutaml",
+      "default_severity": "error",
+      "summary": "A Lutaml model mapping declaration is invalid.",
+      "doc_url": "https://github.com/lutaml/lutaml-model"
+    },
+    "ISODOC_TEMPLATE_ERROR": {
+      "source": "isodoc",
+      "default_severity": "error",
+      "summary": "An Isodoc rendering template failed.",
+      "doc_url": "https://github.com/metanorma/isodoc"
+    },
+    "ISODOC_MISSING_ATTRIBUTE": {
+      "source": "isodoc",
+      "default_severity": "warning",
+      "summary": "A required document attribute is missing at render time.",
+      "doc_url": "https://github.com/metanorma/isodoc"
+    }
+  }
+}

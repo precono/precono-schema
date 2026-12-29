@@ -1,0 +1,19 @@
+{
+  "$id": "https://precono.org/schema/0.1/enums.json",
+  "schema_version": "0.1.0",
+  "description": "Shared vocabularies for Precono message objects. The values here are the single source of truth; every runtime exposes and validates these sets.",
+  "enums": {
+    "severity": {
+      "description": "Severity of a Diagnostic.",
+      "values": ["error", "warning", "info", "hint"]
+    },
+    "level": {
+      "description": "Level of a LogEvent and minimum emitted level of a Channel.",
+      "values": ["trace", "debug", "info", "warn", "error", "fatal"]
+    },
+    "status": {
+      "description": "Lifecycle status of a Diagnostic.",
+      "values": ["open", "resolved", "suppressed"]
+    }
+  }
+}

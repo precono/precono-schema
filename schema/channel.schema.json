@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://precono.org/schema/0.1/channel.schema.json",
+  "title": "Precono Channel",
+  "description": "A declared logging/telemetry channel: a dot-namespaced name, its minimum emitted level, and the library that owns it.",
+  "type": "object",
+  "required": ["name", "level", "source"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "default": "0.1.0",
+      "description": "SemVer of the Precono schema this channel declaration conforms to."
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+      "description": "Dot-namespaced channel name owned by a profile, e.g. metanorma.compile."
+    },
+    "level": {
+      "enum": ["trace", "debug", "info", "warn", "error", "fatal"],
+      "description": "Declared minimum level the channel emits; hosts filter events below it."
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Library that owns the channel."
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of the channel."
+    }
+  }
+}
