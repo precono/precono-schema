@@ -26,6 +26,9 @@
       "applies_to": ["Diagnostic", "LogEvent"]
     }
   },
+  "context": {
+    "relaton.flavor": "https://precono.org/ns/relaton#flavor"
+  },
   "channels": [
     {
       "name": "relaton.parse",
