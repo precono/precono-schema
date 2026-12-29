@@ -18,6 +18,7 @@
   "profiles": [
     "profiles/example.json",
     "profiles/globex.json",
-    "profiles/acme.json"
+    "profiles/acme.json",
+    "profiles/relaton.json"
   ]
 }
