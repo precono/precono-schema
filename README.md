@@ -57,16 +57,18 @@ generic facets may be present, at least one (`minProperties: 1`):
 | `symbol` | string | Symbolic name: function, rule, type, concept. |
 | `context` | string | Optional text snippet around the location. |
 
-Profile-declared extension attributes are namespaced (e.g.
-`metanorma:element_id`) and unknown fields are preserved (`additionalProperties:
-true`); runtimes carry them through `unmapped`.
+Profile-declared extension attributes are namespaced as
+`<profile>.<attribute>` (e.g. `metanorma.element_id` — the dot form, the same
+key syntax as profile `extensions` and diagnostic `metadata`) and unknown fields
+are preserved (`additionalProperties: true`); runtimes carry them through
+`unmapped`.
 
 ### Migration from 0.1
 
 | 0.1 Location field | 0.2 equivalent |
 |---|---|
 | `document` | `artifact` as an RFC 3986 URI reference (e.g. `file:///home/user/sources/a.adoc`, `file:///C:/work/sources/a.adoc`, or the relative reference `sources/a.adoc`). |
-| `element_id` | `pointer` with `pointer_scheme: "element-id"`, e.g. `{"pointer": "clause-5", "pointer_scheme": "element-id"}`; a profile may instead declare a namespaced extension such as `metanorma:element_id`. |
+| `element_id` | `pointer` with `pointer_scheme: "element-id"`, e.g. `{"pointer": "clause-5", "pointer_scheme": "element-id"}`; a profile may instead declare a namespaced extension such as `metanorma.element_id`. |
 | `line`, `column` | `range: {"start": {"line": 42, "column": 3}, "end": {"line": 42, "column": 3}}` (use the same position for a point). |
 | `span` | `range: {"start": {"offset": 1200}, "end": {"offset": 1240}}` (half-open, Unicode scalar values). |
 

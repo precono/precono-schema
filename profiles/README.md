@@ -51,7 +51,9 @@ The core context (`vocabulary/context.jsonld`) sets `@vocab` to
 ## Extension mechanism
 
 Extension attributes are carried in the `metadata` map of a `Diagnostic` (and in
-`attributes` of a `LogEvent`), keyed as `<profile>.<attribute>`:
+`attributes` of a `LogEvent`), and — for location-scoped attributes — in the
+unknown fields of a `Location` (e.g. `location["metanorma.element_id"]`), keyed
+as `<profile>.<attribute>`:
 
 ```json
 {
@@ -76,12 +78,19 @@ Each profile declares the extension attributes it owns in `extensions`:
 
 Rules (enforced when a host validates a message against a profile registry):
 
+- The key syntax is the dot form `<profile>.<attribute>` everywhere (metadata,
+  attributes and `Location` extension fields); the colon form `profile:attribute`
+  is not an extension key.
 - An extension key starts with the owning profile name followed by `.`.
 - A namespaced key (`<prefix>.<attribute>`) must be declared by some registered profile.
   Undeclared namespaced keys are rejected (`undeclared_extension`).
 - The declared `type` (`string`, `integer`, `number`, `boolean`, `object`, `array`)
   must match the JSON value (`type`).
 - Plain (unnamespaced) keys in `metadata` are free-form and never rejected.
+- A `Location`'s namespaced unknown fields are checked the same way: a key
+  matching `<prefix>.<attribute>` must be declared in the owning profile's
+  `extensions` (with `"Location"` in `applies_to`) or it is rejected with
+  `undeclared_extension` at `/location/<key>`, and its `type` must match.
 
 ## Namespace ownership rules
 

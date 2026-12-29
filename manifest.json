@@ -24,6 +24,7 @@
     "profiles/globex.json",
     "profiles/acme.json",
     "profiles/relaton.json",
+    "profiles/metanorma.json",
     "profiles/plurimath.json",
     "profiles/kaleidl.json",
     "profiles/glossarist.json",

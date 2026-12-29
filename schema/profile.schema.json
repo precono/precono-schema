@@ -62,11 +62,11 @@
           "description": { "type": "string" },
           "applies_to": {
             "type": "array",
-            "items": { "enum": ["Diagnostic", "LogEvent", "Channel"] }
+            "items": { "enum": ["Diagnostic", "LogEvent", "Channel", "Location"] }
           }
         }
       },
-      "description": "Extension attributes carried in Diagnostic.metadata (and LogEvent metadata attributes), keyed as '<profile>.<attribute>'."
+      "description": "Extension attributes carried in Diagnostic.metadata, LogEvent attributes, and unknown fields of a Location, keyed as '<profile>.<attribute>'."
     },
     "channels": {
       "type": "array",
