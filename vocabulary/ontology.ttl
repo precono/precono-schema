@@ -1,13 +1,13 @@
-@prefix precono: <https://precono.org/ns/0.2#> .
+@prefix precono: <https://precono.org/ns/0.3#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://precono.org/ns/0.2> a owl:Ontology ;
-    rdfs:label "Precono vocabulary 0.2"@en ;
-    rdfs:comment "RDF vocabulary for Precono schema 0.2: diagnostics, locations, channels, log events and the shared enums. Classes and properties are in the namespace https://precono.org/ns/0.2#; enum values are IRIs in the same namespace."@en ;
-    owl:versionInfo "0.2.0" .
+<https://precono.org/ns/0.3> a owl:Ontology ;
+    rdfs:label "Precono vocabulary 0.3"@en ;
+    rdfs:comment "RDF vocabulary for Precono schema 0.3: diagnostics, locations, channels, log events, stream envelope, policy and the shared enums. Classes and properties are in the namespace https://precono.org/ns/0.3#; enum values are IRIs in the same namespace."@en ;
+    owl:versionInfo "0.3.0" .
 
 # Classes
 
@@ -260,3 +260,247 @@ precono:resolved a precono:Status ;
 
 precono:suppressed a precono:Status ;
     rdfs:label "suppressed" .
+
+# Schema 0.3 classes and properties
+
+precono:StreamEnvelope a owl:Class ;
+    rdfs:label "Precono StreamEnvelope"@en ;
+    rdfs:comment "One record of a Precono JSONL stream: stream position, process and correlation metadata around a message."@en .
+
+precono:Fix a owl:Class ;
+    rdfs:label "Precono Fix"@en ;
+    rdfs:comment "A machine-applicable remediation for a diagnostic: applicability, confidence, rationale, edits and links."@en .
+
+precono:FixEdit a owl:Class ;
+    rdfs:label "Precono FixEdit"@en ;
+    rdfs:comment "A single machine-applicable edit: a Location and an optional replacement."@en .
+
+precono:Provenance a owl:Class ;
+    rdfs:label "Precono Provenance"@en ;
+    rdfs:comment "Provenance of a diagnostic set: producing tool, schema version and input digest."@en .
+
+precono:Policy a owl:Class ;
+    rdfs:label "Precono Policy"@en ;
+    rdfs:comment "A portable model-aware policy document: filter, routing, escalations, suppressions, sampling and budget."@en .
+
+precono:Classification a owl:Class ;
+    rdfs:label "Precono Classification"@en ;
+    rdfs:comment "Closed vocabulary for classification labels: precono:public, precono:internal, precono:private, precono:secret."@en .
+
+precono:Applicability a owl:Class ;
+    rdfs:label "Precono Applicability"@en ;
+    rdfs:comment "Closed vocabulary for fix applicability: precono:safe, precono:unsafe, precono:manual."@en .
+
+precono:classification a owl:ObjectProperty ;
+    rdfs:label "classification"@en ;
+    rdfs:comment "Data classification label of a message, channel, attribute or extension declaration."@en ;
+    rdfs:range precono:Classification .
+
+precono:applicability a owl:ObjectProperty ;
+    rdfs:label "applicability"@en ;
+    rdfs:comment "Applicability of a fix: safe, unsafe or manual."@en ;
+    rdfs:domain precono:Fix ;
+    rdfs:range precono:Applicability .
+
+precono:fix a owl:ObjectProperty ;
+    rdfs:label "fix"@en ;
+    rdfs:comment "Machine-applicable remediation for a Diagnostic."@en ;
+    rdfs:domain precono:Diagnostic ;
+    rdfs:range precono:Fix .
+
+precono:confidence a owl:DatatypeProperty ;
+    rdfs:label "confidence"@en ;
+    rdfs:comment "Confidence in a fix, in [0, 1]."@en ;
+    rdfs:domain precono:Fix ;
+    rdfs:range xsd:decimal .
+
+precono:rationale a owl:DatatypeProperty ;
+    rdfs:label "rationale"@en ;
+    rdfs:comment "Why a fix applies."@en ;
+    rdfs:domain precono:Fix ;
+    rdfs:range xsd:string .
+
+precono:edits a owl:ObjectProperty ;
+    rdfs:label "edits"@en ;
+    rdfs:comment "Machine-applicable edits of a fix (an array of FixEdit)."@en ;
+    rdfs:domain precono:Fix ;
+    rdfs:range precono:FixEdit .
+
+precono:replacement a owl:DatatypeProperty ;
+    rdfs:label "replacement"@en ;
+    rdfs:comment "Replacement text for an edit; absent means deletion."@en ;
+    rdfs:domain precono:FixEdit ;
+    rdfs:range xsd:string .
+
+precono:links a owl:DatatypeProperty ;
+    rdfs:label "links"@en ;
+    rdfs:comment "Documentation links for a fix (an array of URI references)."@en ;
+    rdfs:domain precono:Fix ;
+    rdfs:range xsd:anyURI .
+
+precono:deprecated a owl:DatatypeProperty ;
+    rdfs:label "deprecated"@en ;
+    rdfs:comment "Marks a code entry as deprecated."@en ;
+    rdfs:range xsd:boolean .
+
+precono:aliases a owl:DatatypeProperty ;
+    rdfs:label "aliases"@en ;
+    rdfs:comment "Former codes accepted as aliases of a code (an array of strings)."@en ;
+    rdfs:range xsd:string .
+
+precono:signature a owl:DatatypeProperty ;
+    rdfs:label "signature"@en ;
+    rdfs:comment "Detached signature over the canonical JSON digest of a profile."@en ;
+    rdfs:range rdf:JSON .
+
+precono:provenance a owl:ObjectProperty ;
+    rdfs:label "provenance"@en ;
+    rdfs:comment "Provenance of a diagnostic set."@en ;
+    rdfs:domain precono:Diagnostics ;
+    rdfs:range precono:Provenance .
+
+precono:tool a owl:DatatypeProperty ;
+    rdfs:label "tool"@en ;
+    rdfs:comment "Producing tool of a diagnostic set (name and optional version) as a JSON object."@en ;
+    rdfs:range rdf:JSON .
+
+precono:input_digest a owl:DatatypeProperty ;
+    rdfs:label "input_digest"@en ;
+    rdfs:comment "Digest of the input a diagnostic set was produced from, as a JSON object."@en ;
+    rdfs:range rdf:JSON .
+
+precono:produced_at a owl:DatatypeProperty ;
+    rdfs:label "produced_at"@en ;
+    rdfs:comment "RFC 3339 timestamp when a diagnostic set was produced."@en ;
+    rdfs:range xsd:dateTime .
+
+precono:seq a owl:DatatypeProperty ;
+    rdfs:label "seq"@en ;
+    rdfs:comment "0-based sequence number of a stream envelope."@en ;
+    rdfs:domain precono:StreamEnvelope ;
+    rdfs:range xsd:integer .
+
+precono:process a owl:DatatypeProperty ;
+    rdfs:label "process"@en ;
+    rdfs:comment "Process that emitted a stream envelope (pid, runtime, command) as a JSON object."@en ;
+    rdfs:domain precono:StreamEnvelope ;
+    rdfs:range rdf:JSON .
+
+precono:pid a owl:DatatypeProperty ;
+    rdfs:label "pid"@en ;
+    rdfs:comment "Process id."@en ;
+    rdfs:range xsd:integer .
+
+precono:runtime a owl:DatatypeProperty ;
+    rdfs:label "runtime"@en ;
+    rdfs:comment "Runtime name of the emitting process."@en ;
+    rdfs:range xsd:string .
+
+precono:command a owl:DatatypeProperty ;
+    rdfs:label "command"@en ;
+    rdfs:comment "Command line of the emitting process."@en ;
+    rdfs:range xsd:string .
+
+precono:algorithm a owl:DatatypeProperty ;
+    rdfs:label "algorithm"@en ;
+    rdfs:comment "Algorithm name, e.g. sha256 or ed25519."@en ;
+    rdfs:range xsd:string .
+
+precono:keyid a owl:DatatypeProperty ;
+    rdfs:label "keyid"@en ;
+    rdfs:comment "Key identifier of a signing key."@en ;
+    rdfs:range xsd:string .
+
+precono:value a owl:DatatypeProperty ;
+    rdfs:label "value"@en ;
+    rdfs:comment "Value of a digest or signature."@en ;
+    rdfs:range xsd:string .
+
+precono:filter a owl:DatatypeProperty ;
+    rdfs:label "filter"@en ;
+    rdfs:comment "Filter expression of a policy: comma-separated selector=level rules."@en ;
+    rdfs:domain precono:Policy ;
+    rdfs:range xsd:string .
+
+precono:routing a owl:DatatypeProperty ;
+    rdfs:label "routing"@en ;
+    rdfs:comment "Routing expression of a policy: comma-separated selector=>sink rules."@en ;
+    rdfs:domain precono:Policy ;
+    rdfs:range xsd:string .
+
+precono:escalations a owl:DatatypeProperty ;
+    rdfs:label "escalations"@en ;
+    rdfs:comment "Severity escalation rules of a policy."@en ;
+    rdfs:domain precono:Policy ;
+    rdfs:range rdf:JSON .
+
+precono:suppressions a owl:DatatypeProperty ;
+    rdfs:label "suppressions"@en ;
+    rdfs:comment "Suppression rules of a policy (selector, owner, expiry)."@en ;
+    rdfs:domain precono:Policy ;
+    rdfs:range rdf:JSON .
+
+precono:sampling a owl:DatatypeProperty ;
+    rdfs:label "sampling"@en ;
+    rdfs:comment "Sampling rule of a policy."@en ;
+    rdfs:domain precono:Policy ;
+    rdfs:range rdf:JSON .
+
+precono:budget a owl:DatatypeProperty ;
+    rdfs:label "budget"@en ;
+    rdfs:comment "Per-run emission budget of a policy."@en ;
+    rdfs:domain precono:Policy ;
+    rdfs:range rdf:JSON .
+
+precono:selector a owl:DatatypeProperty ;
+    rdfs:label "selector"@en ;
+    rdfs:comment "Namespace selector of a policy rule."@en ;
+    rdfs:range xsd:string .
+
+precono:owner a owl:DatatypeProperty ;
+    rdfs:label "owner"@en ;
+    rdfs:comment "Owner of a suppression rule."@en ;
+    rdfs:range xsd:string .
+
+precono:expires a owl:DatatypeProperty ;
+    rdfs:label "expires"@en ;
+    rdfs:comment "RFC 3339 timestamp when a suppression expires."@en ;
+    rdfs:range xsd:dateTime .
+
+precono:rate a owl:DatatypeProperty ;
+    rdfs:label "rate"@en ;
+    rdfs:comment "Sampling rate in [0, 1]."@en ;
+    rdfs:range xsd:decimal .
+
+precono:max a owl:DatatypeProperty ;
+    rdfs:label "max"@en ;
+    rdfs:comment "Maximum count."@en ;
+    rdfs:range xsd:integer .
+
+precono:reason a owl:DatatypeProperty ;
+    rdfs:label "reason"@en ;
+    rdfs:comment "Reason text of a suppression rule."@en ;
+    rdfs:range xsd:string .
+
+# Enum individuals (0.3)
+
+precono:public a precono:Classification ;
+    rdfs:label "public" .
+
+precono:internal a precono:Classification ;
+    rdfs:label "internal" .
+
+precono:private a precono:Classification ;
+    rdfs:label "private" .
+
+precono:secret a precono:Classification ;
+    rdfs:label "secret" .
+
+precono:safe a precono:Applicability ;
+    rdfs:label "safe" .
+
+precono:unsafe a precono:Applicability ;
+    rdfs:label "unsafe" .
+
+precono:manual a precono:Applicability ;
+    rdfs:label "manual" .

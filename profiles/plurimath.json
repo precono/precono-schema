@@ -1,10 +1,12 @@
 {
   "profile": "plurimath",
-  "profile_version": "0.2.0",
-  "schema_version": "0.2.0",
+  "profile_version": "0.3.0",
+  "schema_version": "0.3.0",
   "source": "plurimath",
   "description": "Plurimath — conversion between mathematical markup formats (AsciiMath, LaTeX, MathML, OMML, UnicodeMath, HTML, OpenMath, UnitsML).",
-  "code_prefixes": ["PLURIMATH_"],
+  "code_prefixes": [
+    "PLURIMATH_"
+  ],
   "codes": {
     "PLURIMATH_DEPRECATION": {
       "source": "plurimath",
@@ -29,12 +31,17 @@
     "plurimath.feature": {
       "type": "string",
       "description": "Deprecated feature identifier, e.g. \"asciimath.legacy\".",
-      "applies_to": ["Diagnostic", "LogEvent"]
+      "applies_to": [
+        "Diagnostic",
+        "LogEvent"
+      ]
     },
     "plurimath.method": {
       "type": "string",
       "description": "Class and method whose defining Proc could not be shared, e.g. \"Plurimath::Math::Formula#to_mathml\".",
-      "applies_to": ["Diagnostic"]
+      "applies_to": [
+        "Diagnostic"
+      ]
     }
   },
   "channels": [

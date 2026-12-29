@@ -1,10 +1,12 @@
 {
   "profile": "lutaml",
-  "profile_version": "0.2.0",
-  "schema_version": "0.2.0",
+  "profile_version": "0.3.0",
+  "schema_version": "0.3.0",
   "source": "lutaml",
   "description": "LutaML — declarative data models and multi-format serialization (XML, JSON, YAML, TOML, Hash, and more).",
-  "code_prefixes": ["LUTAML_"],
+  "code_prefixes": [
+    "LUTAML_"
+  ],
   "codes": {
     "LUTAML_DEPRECATION": {
       "source": "lutaml",
@@ -59,7 +61,9 @@
     "lutaml.path": {
       "type": "string",
       "description": "Caller file:line path reported with a logger warning.",
-      "applies_to": ["Diagnostic"]
+      "applies_to": [
+        "Diagnostic"
+      ]
     }
   },
   "channels": [

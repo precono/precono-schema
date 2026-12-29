@@ -1,10 +1,12 @@
 {
   "profile": "example",
-  "profile_version": "0.2.0",
-  "schema_version": "0.2.0",
+  "profile_version": "0.3.0",
+  "schema_version": "0.3.0",
   "source": "example",
   "description": "Illustrative profile fragment showing every feature a library profile may declare: source value, code prefixes, code dictionary entries, namespaced extension attributes, channels, and a JSON-LD context fragment for those extensions.",
-  "code_prefixes": ["EXAMPLE_"],
+  "code_prefixes": [
+    "EXAMPLE_"
+  ],
   "codes": {
     "EXAMPLE_NOTICE": {
       "source": "example",
@@ -23,12 +25,17 @@
     "example.run_id": {
       "type": "string",
       "description": "Opaque identifier of the run that produced the message.",
-      "applies_to": ["Diagnostic", "LogEvent"]
+      "applies_to": [
+        "Diagnostic",
+        "LogEvent"
+      ]
     },
     "example.step": {
       "type": "integer",
       "description": "1-based step number within the run.",
-      "applies_to": ["Diagnostic"]
+      "applies_to": [
+        "Diagnostic"
+      ]
     }
   },
   "context": {

@@ -3,7 +3,7 @@
 The single source of truth for **Precono** — the shared core data model for
 harmonized diagnostics and logging channels in multi-library toolchains.
 
-Schema version: **0.2.0** (SemVer, draft 2020-12 JSON Schema).
+Schema version: **0.3.0** (SemVer, draft 2020-12 JSON Schema).
 
 ## Contents
 
@@ -14,15 +14,18 @@ Schema version: **0.2.0** (SemVer, draft 2020-12 JSON Schema).
 | `schema/location.schema.json` | `Location` — abstract, platform-neutral locator: artifact URI reference, range, pointer/pointer_scheme, symbol, context. |
 | `schema/channel.schema.json` | `Channel` — a declared dot-namespaced logging channel. |
 | `schema/log_event.schema.json` | `LogEvent` — telemetry event on a channel. |
-| `schema/diagnostics.schema.json` | `Diagnostics` — a collection payload. |
-| `schema/enums.json` | Shared vocabularies: `severity`, `level`, `status`. |
+| `schema/diagnostics.schema.json` | `Diagnostics` — a collection payload (with optional `provenance`). |
+| `schema/provenance.schema.json` | `Provenance` — producing tool, schema version and input digest of a diagnostic set. |
+| `schema/stream_envelope.schema.json` | `StreamEnvelope` — one record of a Precono JSONL stream: seq, timestamp, correlation_id, process and message. |
+| `schema/policy.schema.json` | `Policy` — portable filter, routing, escalation, suppression, sampling and budget document. |
+| `schema/enums.json` | Shared vocabularies: `severity`, `level`, `status`, `classification`, `applicability`. |
 | `schema/dictionary.json` | Shared diagnostic-code dictionary, namespaced per library. |
 | `schema/profile.schema.json` | Metaschema for per-library profile fragments. |
 | `schema/dictionary.schema.json` | Metaschema for the shared dictionary. |
-| `vocabulary/context.jsonld` | JSON-LD context: `@vocab` = `https://precono.org/ns/0.2#`, enum values expanded as IRIs. |
+| `vocabulary/context.jsonld` | JSON-LD context: `@vocab` = `https://precono.org/ns/0.3#`, enum values expanded as IRIs. |
 | `vocabulary/ontology.jsonld` | JSON-LD ontology: classes, properties and enum IRIs. |
 | `vocabulary/ontology.ttl` | The same ontology in Turtle. |
-| `profiles/*.json` | Profile fragments (`example`, `acme`, `globex`, `relaton`, `plurimath`, `kaleidl`, `glossarist`, `lutaml`, `moxml`, `pubid`). |
+| `profiles/*.json` | Profile fragments (`example`, `acme`, `globex`, `relaton`, `metanorma`, `plurimath`, `kaleidl`, `glossarist`, `lutaml`, `moxml`, `pubid`). |
 | `profiles/README.md` | Profile, extension and context-fragment mechanism. |
 | `scripts/validate_schema.rb` | Self-contained validator (Ruby stdlib only). |
 
@@ -33,11 +36,12 @@ ruby scripts/validate_schema.rb
 ```
 
 The script parses the manifest, checks every schema file is draft 2020-12 with
-the expected `$id` (`https://precono.org/schema/0.2/<file>`), checks the
+the expected `$id` (`https://precono.org/schema/0.3/<file>`), checks the
 vocabulary (`vocabulary/context.jsonld` `@vocab` and enum IRI coercion, the
 JSON-LD ontology classes, the Turtle file), checks that every
-severity/level/status enum in the schemas matches `schema/enums.json`, checks
+severity/level/status/classification/applicability enum in the schemas matches `schema/enums.json`, checks
 the Location schema carries the 0.2 facets and none of the 0.1 fields,
+checks the code lifecycle metadata (aliases, replacement) of the dictionary,
 validates `schema/dictionary.json` against its metaschema and namespace
 ownership, validates every profile fragment against `profile.schema.json` plus
 the namespace lint rules, and confirms each profile's codes match the shared
@@ -74,15 +78,17 @@ are preserved (`additionalProperties: true`); runtimes carry them through
 
 ## JSON-LD vocabulary
 
-The vocabulary uses `@vocab` = `https://precono.org/ns/0.2#`.
+The vocabulary uses `@vocab` = `https://precono.org/ns/0.3#`.
 
 - **Context**: `vocabulary/context.jsonld` defines the `precono` prefix and
-  coerces `severity`, `level` and `status` with `@type: @vocab`, so enum values
-  expand to IRIs (`"severity": "error"` → `https://precono.org/ns/0.2#error`).
+  coerces `severity`, `level`, `status`, `classification` and `applicability`
+  with `@type: @vocab`, so enum values expand to IRIs (`"severity": "error"` → `https://precono.org/ns/0.3#error`).
 - **Ontology**: `vocabulary/ontology.jsonld` (and `.ttl`) declares the classes
-  `Diagnostic`, `Location`, `Channel`, `LogEvent`, `Diagnostics` (plus `Range`,
-  `Position`, `RelatedDiagnostic` and the enum classes `Severity`, `Level`,
-  `Status`), their properties, and the enum individuals.
+  `Diagnostic`, `Location`, `Channel`, `LogEvent`, `Diagnostics`,
+  `StreamEnvelope` (plus `Range`, `Position`, `RelatedDiagnostic`, `Fix`,
+  `FixEdit`, `Provenance`, `Policy` and the enum classes `Severity`, `Level`,
+  `Status`, `Classification`, `Applicability`), their properties, and the enum
+  individuals.
 - **Keywords**: messages may carry top-level `@context`, `@type` (e.g.
   `"@type": "precono:Diagnostic"`) and `@id`. The schemas declare the keywords
   with the right JSON types, and runtimes accept them as first-class fields, not
@@ -91,6 +97,44 @@ The vocabulary uses `@vocab` = `https://precono.org/ns/0.2#`.
   context fragment for its namespaced extension attributes (see
   `profiles/example.json`). Message contexts merge the core context with the
   contributing profile fragments.
+
+
+## Schema 0.3.0 additions
+
+0.3.0 is an additive minor release adopting the PS 0002 agenda (see
+`precono/docs`):
+
+- **Actionable diagnostics (`fix`)** on `Diagnostic`: `applicability`
+  (`safe` | `unsafe` | `manual`), `confidence` (0..1, validated with the new
+  `maximum` keyword), `rationale`, `edits` (each `{location, replacement?}` where
+  `location` is a `Location`) and `links` (URI references).
+- **Classification labels**: optional `classification` (`public` | `internal` |
+  `private` | `secret`) on `Diagnostic`, `Channel`, `LogEvent`, profile
+  extension declarations and profile channel declarations. The most restrictive
+  label in scope wins (`public < internal < private < secret`).
+- **Code lifecycle**: dictionary and profile code entries gain optional
+  `deprecated` (boolean), `replacement` (code) and `aliases` (former codes
+  accepted as aliases). `validate_schema.rb` rejects alias collisions and
+  unknown replacements.
+- **Signed profiles**: optional top-level `signature` on a profile
+  (`algorithm` `ed25519`, `keyid`, `value` base64). `profile_digest(profile)` is
+  the lowercase hex SHA-256 of the RFC 8785 canonical JSON of the profile with
+  the `signature` member removed.
+- **Provenance** on `Diagnostics` (`provenance.schema.json`): `tool`
+  (`name`, optional `version`), `schema_version`, `input_digest`
+  (`algorithm: sha256`, 64-hex `value`), optional `correlation_id` and
+  `produced_at`.
+- **Stream envelope** (`stream_envelope.schema.json`): `schema_version`,
+  `message`, optional `seq`, `timestamp`, `correlation_id`, `process`
+  (`pid`, `runtime`, `command`). Validating an envelope validates `message`
+  against its detected message target at `/message/<pointer>`.
+- **Policy** (`policy.schema.json`): `filter`, `routing`, `escalations`,
+  `suppressions` (with `owner` and `expires`), `sampling` (`rate`) and `budget`
+  (`max`). Selector/filter/routing grammar and evaluation semantics are
+  specified in the testsuite runtime contract and PS 0001.
+- **Registry strict validation**: `unknown_code` and `deprecated_code` at
+  `/code` (see `profiles/README.md`), plus alias resolution.
+- **Validator keyword**: `maximum` (violation keyword `maximum`).
 
 ## Cross-platform and runtime independence
 
@@ -127,8 +171,9 @@ Normative rules (see also `precono/docs` PS 0001):
 codes, new profiles, new enum values) bump the minor version; a breaking change
 bumps the major version. 0.2.0 is a breaking change for `Location` (the
 document-shaped `{document, element_id, line, column, span}` became the abstract
-locator above). Unknown fields from newer emitters are preserved in `unmapped`
-so older consumers never break on additive changes.
+locator above). 0.3.0 is additive: new optional attributes, enum values,
+schemas and targets, with unknown fields preserved in `unmapped` so older
+consumers never break on additive changes.
 
 ## License
 

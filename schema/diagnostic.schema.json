@@ -1,16 +1,21 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://precono.org/schema/0.2/diagnostic.schema.json",
+  "$id": "https://precono.org/schema/0.3/diagnostic.schema.json",
   "title": "Precono Diagnostic",
   "description": "A single diagnostic message (error, warning, info or hint) emitted as API data by a Precono producer library.",
   "type": "object",
-  "required": ["code", "severity", "message", "source"],
+  "required": [
+    "code",
+    "severity",
+    "message",
+    "source"
+  ],
   "additionalProperties": true,
   "properties": {
     "schema_version": {
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
-      "default": "0.2.0",
+      "default": "0.3.0",
       "description": "SemVer of the Precono schema this message conforms to. Optional on input; runtimes materialise the default."
     },
     "code": {
@@ -19,7 +24,12 @@
       "description": "Namespaced diagnostic code, e.g. ACME_PARSE_ERROR. The namespace prefix is owned by the emitting library's profile."
     },
     "severity": {
-      "enum": ["error", "warning", "info", "hint"],
+      "enum": [
+        "error",
+        "warning",
+        "info",
+        "hint"
+      ],
       "description": "Severity of the diagnostic."
     },
     "message": {
@@ -32,15 +42,30 @@
       "description": "Library that emitted the diagnostic, e.g. acme, globex."
     },
     "status": {
-      "enum": ["open", "resolved", "suppressed"],
+      "enum": [
+        "open",
+        "resolved",
+        "suppressed"
+      ],
       "description": "Optional lifecycle status of the diagnostic."
+    },
+    "classification": {
+      "enum": [
+        "public",
+        "internal",
+        "private",
+        "secret"
+      ],
+      "description": "Data classification label (most restrictive in scope wins)."
     },
     "location": {
       "$ref": "location.schema.json"
     },
     "notes": {
       "type": "array",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "description": "Additional free-text notes."
     },
     "related": {
@@ -48,7 +73,9 @@
       "description": "Other diagnostics related to this one.",
       "items": {
         "type": "object",
-        "required": ["code"],
+        "required": [
+          "code"
+        ],
         "additionalProperties": true,
         "properties": {
           "code": {
@@ -64,6 +91,63 @@
             "$ref": "location.schema.json",
             "description": "Optional location of the related diagnostic."
           }
+        }
+      }
+    },
+    "fix": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "applicability",
+        "edits"
+      ],
+      "description": "Machine-applicable remediation for this diagnostic: an applicability, optional confidence/rationale/links and one or more edits, each anchored at a Location.",
+      "properties": {
+        "applicability": {
+          "enum": [
+            "safe",
+            "unsafe",
+            "manual"
+          ],
+          "description": "Whether the edit may be applied automatically (safe), needs review (unsafe) or is manual."
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Producer confidence in the fix, in [0, 1]."
+        },
+        "rationale": {
+          "type": "string",
+          "description": "Why the fix applies."
+        },
+        "edits": {
+          "type": "array",
+          "description": "Machine-applicable edits.",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "location"
+            ],
+            "properties": {
+              "location": {
+                "$ref": "location.schema.json"
+              },
+              "replacement": {
+                "type": "string",
+                "description": "Replacement text; absent means deletion."
+              }
+            }
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
+          },
+          "description": "Documentation links (URI references)."
         }
       }
     },
@@ -83,12 +167,19 @@
       "description": "Unknown fields preserved verbatim from a newer emitter. Runtimes merge parsed unknown top-level fields into this map and write its entries back as top-level fields on serialization."
     },
     "@context": {
-      "type": ["string", "object", "array"],
-      "description": "JSON-LD context: a URI reference, an inline context object, or an array of contexts (e.g. https://precono.org/ns/0.2/context.jsonld). Accepted as a JSON-LD keyword."
+      "type": [
+        "string",
+        "object",
+        "array"
+      ],
+      "description": "JSON-LD context: a URI reference, an inline context object, or an array of contexts (e.g. https://precono.org/ns/0.3/context.jsonld). Accepted as a JSON-LD keyword."
     },
     "@type": {
-      "type": ["string", "array"],
-      "description": "JSON-LD type of this object, e.g. precono:Diagnostic (expanding to https://precono.org/ns/0.2#Diagnostic). Accepted as a JSON-LD keyword."
+      "type": [
+        "string",
+        "array"
+      ],
+      "description": "JSON-LD type of this object, e.g. precono:Diagnostic (expanding to https://precono.org/ns/0.3#Diagnostic). Accepted as a JSON-LD keyword."
     },
     "@id": {
       "type": "string",

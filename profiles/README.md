@@ -9,18 +9,19 @@ A profile declares:
 | `profile` | Profile name. Same lowercase namespace as `source`. |
 | `source` | The value the library puts in `Diagnostic.source` / `Channel.source`. |
 | `schema_version` | The Precono schema version the profile targets (SemVer). |
-| `profile_version` | SemVer of the profile itself (optional, default `0.2.0`). |
+| `profile_version` | SemVer of the profile itself (optional, default `0.3.0`). |
 | `code_prefixes` | Diagnostic-code prefixes the library owns (e.g. `ACME_`). Extends the implicit `SOURCE` uppercased plus `_` prefix. |
-| `codes` | Diagnostic-code dictionary entries owned by the library (same entry shape as `schema/dictionary.json`). |
+| `codes` | Diagnostic-code dictionary entries owned by the library (same entry shape as `schema/dictionary.json`, including `deprecated`, `replacement` and `aliases`). |
 | `extensions` | Namespaced extension attributes the library may place in `metadata`. |
 | `channels` | Channels (dot-namespaced names) the library declares and emits on. |
 | `context` | Optional JSON-LD context fragment for the profile's namespaced extension attributes. |
+| `signature` | Optional detached signature object (`algorithm` `ed25519`, `keyid`, `value` base64) over the canonical profile digest. |
 
 ## JSON-LD context fragments
 
 A profile may contribute a JSON-LD context fragment so its extension attributes
 have IRIs. The fragment is a JSON-LD local context map, merged into a message's
-`@context` alongside `https://precono.org/ns/0.2/context.jsonld`:
+`@context` alongside `https://precono.org/ns/0.3/context.jsonld`:
 
 ```json
 "context": {
@@ -30,13 +31,13 @@ have IRIs. The fragment is a JSON-LD local context map, merged into a message's
 ```
 
 The core context (`vocabulary/context.jsonld`) sets `@vocab` to
-`https://precono.org/ns/0.2#` and coerces `severity`, `level` and `status` with
+`https://precono.org/ns/0.3#` and coerces `severity`, `level` and `status` with
 `@type: @vocab` so enum values expand to IRIs. A message can then say:
 
 ```json
 {
   "@context": [
-    "https://precono.org/ns/0.2/context.jsonld",
+    "https://precono.org/ns/0.3/context.jsonld",
     { "example.run_id": "https://precono.org/ns/example#run_id" }
   ],
   "@type": "precono:Diagnostic",
@@ -91,6 +92,42 @@ Rules (enforced when a host validates a message against a profile registry):
   matching `<prefix>.<attribute>` must be declared in the owning profile's
   `extensions` (with `"Location"` in `applies_to`) or it is rejected with
   `undeclared_extension` at `/location/<key>`, and its `type` must match.
+
+## Code lifecycle
+
+A code entry (in a profile's `codes` and in the shared dictionary) may carry:
+
+- `deprecated: true` — the code is being retired; keep emitting and accepting it
+  for at least one minor cycle and name the replacement;
+- `replacement` — the code to use instead (must be a declared dictionary code);
+- `aliases` — former codes accepted as aliases of this code (an alias must not
+  collide with a declared code or another entry's alias).
+
+Registry validation (`validate_with_registry`) in its normal mode is unchanged.
+In strict mode, for a diagnostic whose source's profile declares a non-empty
+`codes` map: a code that is neither a declared code nor an alias of one is
+flagged `/code` `unknown_code`; a code that resolves (itself or as an alias) to
+an entry with `deprecated: true` is flagged `/code` `deprecated_code`.
+
+## Data classification
+
+Channel declarations and extension declarations in a profile may carry
+`classification` (`public` | `internal` | `private` | `secret`). The most
+restrictive label in scope wins (`public < internal < private < secret`).
+
+## Signed profiles
+
+A profile may carry a top-level `signature` object:
+
+```json
+"signature": { "algorithm": "ed25519", "keyid": "acme-2026", "value": "<base64 signature>" }
+```
+
+The signature is detached over the **profile digest**: the lowercase hex
+SHA-256 of the RFC 8785 canonical JSON of the profile object with the top-level
+`signature` member removed (whether or not a signature is present). Runtimes
+expose `profile_digest(profile)`; signature verification is performed by the
+host with its trusted key set.
 
 ## Namespace ownership rules
 
