@@ -19,7 +19,7 @@ Schema version: **0.1.0** (SemVer, draft 2020-12 JSON Schema).
 | `schema/dictionary.json` | Shared diagnostic-code dictionary, namespaced per library. |
 | `schema/profile.schema.json` | Metaschema for per-library profile fragments. |
 | `schema/dictionary.schema.json` | Metaschema for the shared dictionary. |
-| `profiles/*.json` | Profile fragments (`example`, `acme`, `globex`, `relaton`). |
+| `profiles/*.json` | Profile fragments (`example`, `acme`, `globex`, `relaton`, `plurimath`, `kaleidl`, `glossarist`). |
 | `profiles/README.md` | Profile and extension mechanism. |
 | `scripts/validate_schema.rb` | Self-contained validator (Ruby stdlib only). |
 
