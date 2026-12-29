@@ -31,13 +31,21 @@ module SchemaCheck
       @cache = {}
     end
 
-    # Returns an array of [pointer, keyword] pairs.
-    def validate(schema, value, pointer = "")
+    # Returns an array of [pointer, keyword] pairs. A `$ref` either points into
+    # the root document (`#/$defs/...`, resolved as a JSON Pointer) or at a
+    # sibling schema file.
+    def validate(schema, value, pointer = "", root = nil)
       errors = []
       return errors if schema == true || schema.nil?
 
       if schema["$ref"]
-        return validate(load_ref(schema["$ref"]), value, pointer)
+        ref = schema["$ref"]
+        if ref.start_with?("#")
+          return validate(resolve_fragment(root, ref), value, pointer, root)
+        end
+
+        loaded = load_ref(ref)
+        return validate(loaded, value, pointer, loaded)
       end
 
       if schema["type"]
@@ -53,12 +61,12 @@ module SchemaCheck
       end
 
       if value.is_a?(Hash)
-        errors.concat(validate_object(schema, value, pointer))
+        errors.concat(validate_object(schema, value, pointer, root))
       end
 
       if value.is_a?(Array) && schema["items"].is_a?(Hash)
         value.each_with_index do |item, idx|
-          errors.concat(validate(schema["items"], item, "#{pointer}/#{idx}"))
+          errors.concat(validate(schema["items"], item, "#{pointer}/#{idx}", root))
         end
       end
 
@@ -77,7 +85,16 @@ module SchemaCheck
 
     private
 
-    def validate_object(schema, value, pointer)
+    def resolve_fragment(root, ref)
+      node = root
+      ref.delete_prefix("#").split("/").reject(&:empty?).each do |token|
+        token = token.gsub("~1", "/").gsub("~0", "~")
+        node = node.is_a?(Hash) ? node[token] : nil
+      end
+      node
+    end
+
+    def validate_object(schema, value, pointer, root)
       errors = []
       if schema["minProperties"] && value.size < schema["minProperties"]
         errors << [pointer, "minProperties"]
@@ -89,7 +106,7 @@ module SchemaCheck
       props.each do |prop, sub|
         next unless value.key?(prop)
 
-        errors.concat(validate(sub, value[prop], "#{pointer}/#{prop}"))
+        errors.concat(validate(sub, value[prop], "#{pointer}/#{prop}", root))
       end
       extra = schema["additionalProperties"]
       if extra == false || extra.is_a?(Hash)
@@ -99,7 +116,7 @@ module SchemaCheck
           if extra == false
             errors << ["#{pointer}/#{key}", "additionalProperties"]
           else
-            errors.concat(validate(extra, sub_value, "#{pointer}/#{key}"))
+            errors.concat(validate(extra, sub_value, "#{pointer}/#{key}", root))
           end
         end
       end
@@ -156,14 +173,14 @@ module SchemaCheck
     errors
   end
 
+  def self.fail!(failures, message)
+    failures << message
+  end
+
   def self.run
     root = ROOT
     failures = []
     validator = SubsetValidator.new(File.join(root, "schema"))
-
-    def fail!(failures, message)
-      failures << message
-    end
 
     manifest = JSON.parse(File.read(File.join(root, "manifest.json")))
     version = manifest["schema_version"].to_s
@@ -186,9 +203,87 @@ module SchemaCheck
       fail!(failures, "schema #{name}: $id #{schema['$id'].inspect} != #{expected_id}") unless schema["$id"] == expected_id
     end
 
+    # --- Location 0.2 facets ----------------------------------------------
+    location_props = (schemas.dig("location", "properties") || {}).keys
+    legacy_location = %w[document element_id line column span] & location_props
+    unless legacy_location.empty?
+      fail!(failures, "location schema still declares 0.1 fields: #{legacy_location.join(', ')}")
+    end
+    missing_facets = %w[artifact range pointer pointer_scheme symbol context] - location_props
+    unless missing_facets.empty?
+      fail!(failures, "location schema is missing 0.2 facets: #{missing_facets.join(', ')}")
+    end
+    if schemas.dig("location", "minProperties") != 1
+      fail!(failures, "location schema must declare minProperties: 1")
+    end
+
+    # --- Vocabulary: JSON-LD context and ontology -------------------------
+    vocab = manifest["vocabulary"] || {}
+    expected_namespace = "https://precono.org/ns/#{major_minor}#"
+    unless vocab["namespace"] == expected_namespace
+      fail!(failures, "manifest vocabulary.namespace #{vocab['namespace'].inspect} != #{expected_namespace}")
+    end
+
+    context_path = File.join(root, vocab["context"].to_s)
+    if File.file?(context_path)
+      context_doc = JSON.parse(File.read(context_path))
+      context = context_doc["@context"]
+      if !context.is_a?(Hash)
+        fail!(failures, "vocabulary context: missing @context object")
+      else
+        unless context["@vocab"] == expected_namespace
+          fail!(failures, "vocabulary context: @vocab #{context['@vocab'].inspect} != #{expected_namespace}")
+        end
+        unless context["precono"] == expected_namespace
+          fail!(failures, "vocabulary context: precono prefix #{context['precono'].inspect} != #{expected_namespace}")
+        end
+        %w[severity level status].each do |term|
+          entry = context[term]
+          next if entry.is_a?(Hash) && entry["@type"] == "@vocab"
+
+          fail!(failures, "vocabulary context: #{term} must be coerced with @type: @vocab (enum values as IRIs)")
+        end
+      end
+    else
+      fail!(failures, "vocabulary context: missing file #{vocab['context'].inspect}")
+    end
+
+    ontology_jsonld_path = File.join(root, vocab["ontology"].to_s)
+    if File.file?(ontology_jsonld_path)
+      ontology_doc = JSON.parse(File.read(ontology_jsonld_path))
+      graph = ontology_doc["@graph"]
+      if !graph.is_a?(Array) || graph.empty?
+        fail!(failures, "vocabulary ontology: missing @graph")
+      else
+        ids = graph.filter_map { |node| node["@id"] if node.is_a?(Hash) }
+        %w[Diagnostic Location Channel LogEvent Diagnostics].each do |klass|
+          candidates = ["precono:#{klass}", "#{expected_namespace}#{klass}"]
+          unless ids.any? { |id| candidates.include?(id) }
+            fail!(failures, "vocabulary ontology: missing class precono:#{klass}")
+          end
+        end
+        unless ids.any? { |id| id == expected_namespace.sub(/#\z/, "") }
+          fail!(failures, "vocabulary ontology: missing ontology header #{expected_namespace.sub(/#\z/, '')}")
+        end
+      end
+    else
+      fail!(failures, "vocabulary ontology: missing file #{vocab['ontology'].inspect}")
+    end
+
+    ontology_ttl_path = File.join(root, vocab["ontology_turtle"].to_s)
+    if File.file?(ontology_ttl_path)
+      ttl = File.read(ontology_ttl_path)
+      fail!(failures, "vocabulary ontology turtle: missing owl:Ontology header") unless ttl.include?("owl:Ontology")
+      fail!(failures, "vocabulary ontology turtle: missing namespace #{expected_namespace}") unless ttl.include?(expected_namespace)
+    else
+      fail!(failures, "vocabulary ontology turtle: missing file #{vocab['ontology_turtle'].inspect}")
+    end
+
     # --- Enums ------------------------------------------------------------
     enums_path = File.join(root, manifest.dig("vocabulary", "enums").to_s)
-    enums = JSON.parse(File.read(enums_path))["enums"]
+    enums_doc = JSON.parse(File.read(enums_path))
+    fail!(failures, "enums.json: $id #{enums_doc['$id'].inspect} != #{expected_id_prefix}enums.json") unless enums_doc["$id"] == "#{expected_id_prefix}enums.json"
+    enums = enums_doc["enums"]
     %w[severity level status].each do |enum_name|
       values = enums.dig(enum_name, "values")
       unless values.is_a?(Array) && !values.empty? && values.all? { |v| v.is_a?(String) }
@@ -247,6 +342,9 @@ module SchemaCheck
       fail!(failures, "dictionary.json: #{pointer.empty? ? '/' : pointer} [#{keyword}]")
     end
     fail!(failures, "dictionary schema_version != manifest #{version.inspect}") unless dictionary["schema_version"] == version
+    unless dictionary["$id"] == "#{expected_id_prefix}dictionary.json"
+      fail!(failures, "dictionary.json: $id #{dictionary['$id'].inspect} != #{expected_id_prefix}dictionary.json")
+    end
 
     profiles_by_source = profiles.values.group_by { |p| p["source"] }
     (dictionary["codes"] || {}).each do |code, entry|
@@ -275,6 +373,7 @@ module SchemaCheck
     if failures.empty?
       puts "precono schema #{version}: OK"
       puts "  schema files: #{schemas.size}"
+      puts "  vocabulary: #{expected_namespace} (#{vocab['context']}, #{vocab['ontology']}, #{vocab['ontology_turtle']})"
       puts "  enums: #{enums.keys.join(', ')}"
       puts "  dictionary codes: #{code_count}"
       puts "  profiles: #{profiles.size} (#{profiles.values.map { |p| p['profile'] }.join(', ')}), channels: #{channel_count}"

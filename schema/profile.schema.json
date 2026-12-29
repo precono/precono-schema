@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://precono.org/schema/0.1/profile.schema.json",
+  "$id": "https://precono.org/schema/0.2/profile.schema.json",
   "title": "Precono profile fragment",
-  "description": "Metaschema for a per-library profile fragment: the library's source value, diagnostic-code dictionary entries, namespaced extension declarations, and declared channels.",
+  "description": "Metaschema for a per-library profile fragment: the library's source value, diagnostic-code dictionary entries, namespaced extension declarations, declared channels, and its JSON-LD context fragment.",
   "type": "object",
   "required": ["profile", "source", "schema_version"],
   "additionalProperties": false,
@@ -15,7 +15,7 @@
     "profile_version": {
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
-      "description": "SemVer of this profile fragment. Defaults to 0.1.0."
+      "description": "SemVer of this profile fragment. Defaults to 0.2.0."
     },
     "schema_version": {
       "type": "string",
@@ -82,6 +82,11 @@
         }
       },
       "description": "Channels declared by this profile."
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "JSON-LD context fragment contributed by this profile for its namespaced extension attributes (a JSON-LD local context map, e.g. {\"acme.record_id\": \"https://example.org/ns/acme#record_id\"}). It is merged into a message @context alongside https://precono.org/ns/0.2/context.jsonld."
     }
   }
 }

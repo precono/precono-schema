@@ -1,7 +1,7 @@
 {
   "profile": "globex",
-  "profile_version": "0.1.0",
-  "schema_version": "0.1.0",
+  "profile_version": "0.2.0",
+  "schema_version": "0.2.0",
   "source": "globex",
   "description": "Globex — a sample document-pipeline profile: compilation, structure validation and rendering.",
   "code_prefixes": ["GLOBEX_", "DOC_", "VALIDATE_", "TEMPLATE_"],

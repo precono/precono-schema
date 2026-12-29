@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://precono.org/schema/0.1/dictionary.schema.json",
+  "$id": "https://precono.org/schema/0.2/dictionary.schema.json",
   "title": "Precono shared dictionary",
   "description": "Metaschema for the shared diagnostic-code dictionary: every code namespaced to the library that owns it.",
   "type": "object",

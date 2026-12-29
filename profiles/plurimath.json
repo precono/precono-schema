@@ -1,7 +1,7 @@
 {
   "profile": "plurimath",
-  "profile_version": "0.1.0",
-  "schema_version": "0.1.0",
+  "profile_version": "0.2.0",
+  "schema_version": "0.2.0",
   "source": "plurimath",
   "description": "Plurimath — conversion between mathematical markup formats (AsciiMath, LaTeX, MathML, OMML, UnicodeMath, HTML, OpenMath, UnitsML).",
   "code_prefixes": ["PLURIMATH_"],

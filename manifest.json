@@ -1,6 +1,6 @@
 {
   "name": "precono",
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "json_schema_draft": "https://json-schema.org/draft/2020-12/schema",
   "schemas": {
     "diagnostic": "schema/diagnostic.schema.json",
@@ -12,6 +12,10 @@
     "dictionary": "schema/dictionary.schema.json"
   },
   "vocabulary": {
+    "namespace": "https://precono.org/ns/0.2#",
+    "context": "vocabulary/context.jsonld",
+    "ontology": "vocabulary/ontology.jsonld",
+    "ontology_turtle": "vocabulary/ontology.ttl",
     "enums": "schema/enums.json",
     "dictionary": "schema/dictionary.json"
   },

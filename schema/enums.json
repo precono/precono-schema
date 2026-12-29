@@ -1,6 +1,6 @@
 {
-  "$id": "https://precono.org/schema/0.1/enums.json",
-  "schema_version": "0.1.0",
+  "$id": "https://precono.org/schema/0.2/enums.json",
+  "schema_version": "0.2.0",
   "description": "Shared vocabularies for Precono message objects. The values here are the single source of truth; every runtime exposes and validates these sets.",
   "enums": {
     "severity": {
