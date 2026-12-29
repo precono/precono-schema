@@ -1,7 +1,7 @@
 {
   "profile": "kaleidl",
-  "profile_version": "0.1.0",
-  "schema_version": "0.1.0",
+  "profile_version": "0.2.0",
+  "schema_version": "0.2.0",
   "source": "kaleidl",
   "description": "Kaleidl — the MN 112 (LADL) labeling engine: LADL profile loading, linting and labeling of content trees.",
   "code_prefixes": ["KALEIDL_"],

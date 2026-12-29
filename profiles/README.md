@@ -9,11 +9,44 @@ A profile declares:
 | `profile` | Profile name. Same lowercase namespace as `source`. |
 | `source` | The value the library puts in `Diagnostic.source` / `Channel.source`. |
 | `schema_version` | The Precono schema version the profile targets (SemVer). |
-| `profile_version` | SemVer of the profile itself (optional, default `0.1.0`). |
+| `profile_version` | SemVer of the profile itself (optional, default `0.2.0`). |
 | `code_prefixes` | Diagnostic-code prefixes the library owns (e.g. `ACME_`). Extends the implicit `SOURCE` uppercased plus `_` prefix. |
 | `codes` | Diagnostic-code dictionary entries owned by the library (same entry shape as `schema/dictionary.json`). |
 | `extensions` | Namespaced extension attributes the library may place in `metadata`. |
 | `channels` | Channels (dot-namespaced names) the library declares and emits on. |
+| `context` | Optional JSON-LD context fragment for the profile's namespaced extension attributes. |
+
+## JSON-LD context fragments
+
+A profile may contribute a JSON-LD context fragment so its extension attributes
+have IRIs. The fragment is a JSON-LD local context map, merged into a message's
+`@context` alongside `https://precono.org/ns/0.2/context.jsonld`:
+
+```json
+"context": {
+  "example.run_id": "https://precono.org/ns/example#run_id",
+  "example.step": "https://precono.org/ns/example#step"
+}
+```
+
+The core context (`vocabulary/context.jsonld`) sets `@vocab` to
+`https://precono.org/ns/0.2#` and coerces `severity`, `level` and `status` with
+`@type: @vocab` so enum values expand to IRIs. A message can then say:
+
+```json
+{
+  "@context": [
+    "https://precono.org/ns/0.2/context.jsonld",
+    { "example.run_id": "https://precono.org/ns/example#run_id" }
+  ],
+  "@type": "precono:Diagnostic",
+  "code": "EXAMPLE_NOTICE",
+  "severity": "info",
+  "message": "Workflow step completed.",
+  "source": "example",
+  "metadata": { "example.run_id": "run-42" }
+}
+```
 
 ## Extension mechanism
 

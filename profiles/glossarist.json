@@ -1,7 +1,7 @@
 {
   "profile": "glossarist",
-  "profile_version": "0.1.0",
-  "schema_version": "0.1.0",
+  "profile_version": "0.2.0",
+  "schema_version": "0.2.0",
   "source": "glossarist",
   "description": "Glossarist — terminology concept models conforming ISO 10241-1: datasets, glossary stores, STS import and validation.",
   "code_prefixes": ["GLOSSARIST_"],

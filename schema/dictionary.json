@@ -1,6 +1,6 @@
 {
-  "$id": "https://precono.org/schema/0.1/dictionary.json",
-  "schema_version": "0.1.0",
+  "$id": "https://precono.org/schema/0.2/dictionary.json",
+  "schema_version": "0.2.0",
   "description": "Shared diagnostic-code dictionary. Each code is namespaced by the library that owns it; every profile's codes are views of this dictionary.",
   "codes": {
     "EXAMPLE_NOTICE": {

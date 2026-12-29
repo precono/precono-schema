@@ -1,7 +1,7 @@
 {
   "profile": "lutaml",
-  "profile_version": "0.1.0",
-  "schema_version": "0.1.0",
+  "profile_version": "0.2.0",
+  "schema_version": "0.2.0",
   "source": "lutaml",
   "description": "LutaML — declarative data models and multi-format serialization (XML, JSON, YAML, TOML, Hash, and more).",
   "code_prefixes": ["LUTAML_"],

@@ -1,7 +1,7 @@
 {
   "profile": "pubid",
-  "profile_version": "0.1.0",
-  "schema_version": "0.1.0",
+  "profile_version": "0.2.0",
+  "schema_version": "0.2.0",
   "source": "pubid",
   "description": "Pubid — parsing and generating international publication identifiers (PubIDs).",
   "code_prefixes": ["PUBID_"],

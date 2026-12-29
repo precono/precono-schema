@@ -1,0 +1,262 @@
+@prefix precono: <https://precono.org/ns/0.2#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://precono.org/ns/0.2> a owl:Ontology ;
+    rdfs:label "Precono vocabulary 0.2"@en ;
+    rdfs:comment "RDF vocabulary for Precono schema 0.2: diagnostics, locations, channels, log events and the shared enums. Classes and properties are in the namespace https://precono.org/ns/0.2#; enum values are IRIs in the same namespace."@en ;
+    owl:versionInfo "0.2.0" .
+
+# Classes
+
+precono:Diagnostic a owl:Class ;
+    rdfs:label "Precono Diagnostic"@en ;
+    rdfs:comment "A single diagnostic message (error, warning, info or hint) emitted as API data."@en .
+
+precono:Diagnostics a owl:Class ;
+    rdfs:label "Precono Diagnostics"@en ;
+    rdfs:comment "A collection payload of Diagnostic objects."@en .
+
+precono:Location a owl:Class ;
+    rdfs:label "Precono Location"@en ;
+    rdfs:comment "An abstract, platform-neutral locator: artifact URI reference, range of positions, pointer and scheme, symbol and context snippet, plus namespaced extension attributes."@en .
+
+precono:Range a owl:Class ;
+    rdfs:label "Precono Range"@en ;
+    rdfs:comment "A half-open range between two positions (start inclusive, end exclusive)."@en .
+
+precono:Position a owl:Class ;
+    rdfs:label "Precono Position"@en ;
+    rdfs:comment "A point in the artifact's text: 0-based Unicode scalar-value offset, or 1-based line and column."@en .
+
+precono:Channel a owl:Class ;
+    rdfs:label "Precono Channel"@en ;
+    rdfs:comment "A declared logging/telemetry channel: dot-namespaced name, minimum emitted level, owning source."@en .
+
+precono:LogEvent a owl:Class ;
+    rdfs:label "Precono LogEvent"@en ;
+    rdfs:comment "A telemetry event emitted on a Precono channel."@en .
+
+precono:RelatedDiagnostic a owl:Class ;
+    rdfs:label "Precono RelatedDiagnostic"@en ;
+    rdfs:comment "A diagnostic related to another diagnostic: code, optional message and location."@en .
+
+precono:Severity a owl:Class ;
+    rdfs:label "Precono Severity"@en ;
+    rdfs:comment "Closed vocabulary for Diagnostic.severity: precono:error, precono:warning, precono:info, precono:hint."@en .
+
+precono:Level a owl:Class ;
+    rdfs:label "Precono Level"@en ;
+    rdfs:comment "Closed vocabulary for Channel.level and LogEvent.level: precono:trace, precono:debug, precono:info, precono:warn, precono:error, precono:fatal."@en .
+
+precono:Status a owl:Class ;
+    rdfs:label "Precono Status"@en ;
+    rdfs:comment "Closed vocabulary for Diagnostic.status: precono:open, precono:resolved, precono:suppressed."@en .
+
+# Properties
+
+precono:schema_version a owl:DatatypeProperty ;
+    rdfs:label "schema_version"@en ;
+    rdfs:comment "SemVer of the Precono schema the message conforms to."@en ;
+    rdfs:range xsd:string .
+
+precono:code a owl:DatatypeProperty ;
+    rdfs:label "code"@en ;
+    rdfs:comment "Namespaced diagnostic code, e.g. ACME_PARSE_ERROR."@en ;
+    rdfs:range xsd:string .
+
+precono:severity a owl:ObjectProperty ;
+    rdfs:label "severity"@en ;
+    rdfs:comment "Severity of a Diagnostic, an instance of precono:Severity."@en ;
+    rdfs:domain precono:Diagnostic ;
+    rdfs:range precono:Severity .
+
+precono:message a owl:DatatypeProperty ;
+    rdfs:label "message"@en ;
+    rdfs:comment "Human-readable message or event text."@en ;
+    rdfs:range xsd:string .
+
+precono:source a owl:DatatypeProperty ;
+    rdfs:label "source"@en ;
+    rdfs:comment "Library that emitted the diagnostic or owns the channel, e.g. acme, globex."@en ;
+    rdfs:range xsd:string .
+
+precono:status a owl:ObjectProperty ;
+    rdfs:label "status"@en ;
+    rdfs:comment "Lifecycle status of a Diagnostic, an instance of precono:Status."@en ;
+    rdfs:domain precono:Diagnostic ;
+    rdfs:range precono:Status .
+
+precono:location a owl:ObjectProperty ;
+    rdfs:label "location"@en ;
+    rdfs:comment "Where the diagnostic applies."@en ;
+    rdfs:range precono:Location .
+
+precono:notes a owl:DatatypeProperty ;
+    rdfs:label "notes"@en ;
+    rdfs:comment "Additional free-text notes (an array of strings)."@en ;
+    rdfs:domain precono:Diagnostic ;
+    rdfs:range xsd:string .
+
+precono:related a owl:ObjectProperty ;
+    rdfs:label "related"@en ;
+    rdfs:comment "Other diagnostics related to this one (an array of RelatedDiagnostic)."@en ;
+    rdfs:domain precono:Diagnostic ;
+    rdfs:range precono:RelatedDiagnostic .
+
+precono:correlation_id a owl:DatatypeProperty ;
+    rdfs:label "correlation_id"@en ;
+    rdfs:comment "Opaque identifier shared by diagnostics and log events from one operation."@en ;
+    rdfs:range xsd:string .
+
+precono:metadata a owl:DatatypeProperty ;
+    rdfs:label "metadata"@en ;
+    rdfs:comment "Namespaced extension attributes, e.g. acme.record_id, carried as a JSON object."@en ;
+    rdfs:range rdf:JSON .
+
+precono:attributes a owl:DatatypeProperty ;
+    rdfs:label "attributes"@en ;
+    rdfs:comment "Structured event attributes carried as a JSON object."@en ;
+    rdfs:range rdf:JSON .
+
+precono:unmapped a owl:DatatypeProperty ;
+    rdfs:label "unmapped"@en ;
+    rdfs:comment "Unknown fields preserved verbatim from a newer emitter."@en ;
+    rdfs:range rdf:JSON .
+
+precono:diagnostics a owl:ObjectProperty ;
+    rdfs:label "diagnostics"@en ;
+    rdfs:comment "The diagnostics in a Diagnostics payload (an array of Diagnostic)."@en ;
+    rdfs:domain precono:Diagnostics ;
+    rdfs:range precono:Diagnostic .
+
+precono:artifact a owl:DatatypeProperty ;
+    rdfs:label "artifact"@en ;
+    rdfs:comment "RFC 3986 URI reference identifying the unit being analyzed."@en ;
+    rdfs:domain precono:Location ;
+    rdfs:range xsd:anyURI .
+
+precono:range a owl:ObjectProperty ;
+    rdfs:label "range"@en ;
+    rdfs:comment "Half-open range between two positions in the artifact's text."@en ;
+    rdfs:domain precono:Location ;
+    rdfs:range precono:Range .
+
+precono:pointer a owl:DatatypeProperty ;
+    rdfs:label "pointer"@en ;
+    rdfs:comment "Structural pointer or selector within the artifact, interpreted according to pointer_scheme."@en ;
+    rdfs:domain precono:Location ;
+    rdfs:range xsd:string .
+
+precono:pointer_scheme a owl:DatatypeProperty ;
+    rdfs:label "pointer_scheme"@en ;
+    rdfs:comment "Name of the scheme for pointer: json-pointer, jsonpath, xpath, css-selector, element-id, symbol, uri-fragment or a profile scheme."@en ;
+    rdfs:domain precono:Location ;
+    rdfs:range xsd:string .
+
+precono:symbol a owl:DatatypeProperty ;
+    rdfs:label "symbol"@en ;
+    rdfs:comment "Symbolic name the message applies to: a function, rule, type or concept."@en ;
+    rdfs:domain precono:Location ;
+    rdfs:range xsd:string .
+
+precono:context a owl:DatatypeProperty ;
+    rdfs:label "context"@en ;
+    rdfs:comment "Optional text snippet around the location."@en ;
+    rdfs:domain precono:Location ;
+    rdfs:range xsd:string .
+
+precono:start a owl:ObjectProperty ;
+    rdfs:label "start"@en ;
+    rdfs:comment "Start position of a range (inclusive)."@en ;
+    rdfs:domain precono:Range ;
+    rdfs:range precono:Position .
+
+precono:end a owl:ObjectProperty ;
+    rdfs:label "end"@en ;
+    rdfs:comment "End position of a range (exclusive)."@en ;
+    rdfs:domain precono:Range ;
+    rdfs:range precono:Position .
+
+precono:offset a owl:DatatypeProperty ;
+    rdfs:label "offset"@en ;
+    rdfs:comment "0-based Unicode scalar-value offset from the start of the artifact's text."@en ;
+    rdfs:domain precono:Position ;
+    rdfs:range xsd:integer .
+
+precono:line a owl:DatatypeProperty ;
+    rdfs:label "line"@en ;
+    rdfs:comment "1-based line number; newline is LF (CRLF and CR normalised to LF)."@en ;
+    rdfs:domain precono:Position ;
+    rdfs:range xsd:integer .
+
+precono:column a owl:DatatypeProperty ;
+    rdfs:label "column"@en ;
+    rdfs:comment "1-based column number, counted in Unicode scalar values."@en ;
+    rdfs:domain precono:Position ;
+    rdfs:range xsd:integer .
+
+precono:name a owl:DatatypeProperty ;
+    rdfs:label "name"@en ;
+    rdfs:comment "Dot-namespaced channel name, e.g. globex.compile."@en ;
+    rdfs:domain precono:Channel ;
+    rdfs:range xsd:string .
+
+precono:description a owl:DatatypeProperty ;
+    rdfs:label "description"@en ;
+    rdfs:comment "Human-readable description."@en ;
+    rdfs:range xsd:string .
+
+precono:level a owl:ObjectProperty ;
+    rdfs:label "level"@en ;
+    rdfs:comment "Level of a Channel or LogEvent, an instance of precono:Level."@en ;
+    rdfs:range precono:Level .
+
+precono:timestamp a owl:DatatypeProperty ;
+    rdfs:label "timestamp"@en ;
+    rdfs:comment "RFC 3339 timestamp with an offset."@en ;
+    rdfs:domain precono:LogEvent ;
+    rdfs:range xsd:dateTime .
+
+precono:channel a owl:DatatypeProperty ;
+    rdfs:label "channel"@en ;
+    rdfs:comment "Dot-namespaced channel name the event was emitted on."@en ;
+    rdfs:domain precono:LogEvent ;
+    rdfs:range xsd:string .
+
+# Enum individuals (IRIs in the Precono namespace)
+
+precono:error a precono:Severity, precono:Level ;
+    rdfs:label "error" .
+
+precono:warning a precono:Severity ;
+    rdfs:label "warning" .
+
+precono:info a precono:Severity, precono:Level ;
+    rdfs:label "info" .
+
+precono:hint a precono:Severity ;
+    rdfs:label "hint" .
+
+precono:trace a precono:Level ;
+    rdfs:label "trace" .
+
+precono:debug a precono:Level ;
+    rdfs:label "debug" .
+
+precono:warn a precono:Level ;
+    rdfs:label "warn" .
+
+precono:fatal a precono:Level ;
+    rdfs:label "fatal" .
+
+precono:open a precono:Status ;
+    rdfs:label "open" .
+
+precono:resolved a precono:Status ;
+    rdfs:label "resolved" .
+
+precono:suppressed a precono:Status ;
+    rdfs:label "suppressed" .

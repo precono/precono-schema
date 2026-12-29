@@ -1,7 +1,7 @@
 {
   "profile": "relaton",
-  "profile_version": "0.1.0",
-  "schema_version": "0.1.0",
+  "profile_version": "0.2.0",
+  "schema_version": "0.2.0",
   "source": "relaton",
   "description": "Relaton — bibliographic references to technical standards: identifier parsing, fetching from data sources, and scraping of standards-body web sites.",
   "code_prefixes": ["RELATON_"],

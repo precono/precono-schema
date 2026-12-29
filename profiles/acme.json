@@ -1,7 +1,7 @@
 {
   "profile": "acme",
-  "profile_version": "0.1.0",
-  "schema_version": "0.1.0",
+  "profile_version": "0.2.0",
+  "schema_version": "0.2.0",
   "source": "acme",
   "description": "Acme — a sample library profile: record parsing, fetching and validation.",
   "code_prefixes": ["ACME_"],
