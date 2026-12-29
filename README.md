@@ -47,6 +47,16 @@ ownership, validates every profile fragment against `profile.schema.json` plus
 the namespace lint rules, and confirms each profile's codes match the shared
 dictionary entry-for-entry.
 
+## Schema compatibility checking
+
+`scripts/check_compat.rb` enforces the PS 0001 additive change policy between two
+schema trees: `ruby scripts/check_compat.rb OLD_DIR NEW_DIR`, or
+`ruby scripts/check_compat.rb --base origin/main` to compare the working tree
+against a git ref (CI runs it on every pull request). A minor bump rejects
+breaking changes (removed properties or codes, narrowed types or enums, new
+required properties, raised bounds); a major bump reports them as allowed.
+`ruby scripts/check_compat_test.rb` covers the rules.
+
 ## Location 0.2
 
 A `Location` is an abstract, platform-neutral locator. Any subset of the
