@@ -18,3 +18,10 @@ jobs:
           ruby-version: '4.0'
       - name: Validate schema repository
         run: ruby scripts/validate_schema.rb
+      - name: Check schema compatibility against main
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --no-tags origin main:refs/remotes/origin/main
+          ruby scripts/check_compat.rb --base origin/main
+      - name: Test compatibility checker
+        run: ruby scripts/check_compat_test.rb
