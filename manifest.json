@@ -22,6 +22,9 @@
     "profiles/relaton.json",
     "profiles/plurimath.json",
     "profiles/kaleidl.json",
-    "profiles/glossarist.json"
+    "profiles/glossarist.json",
+    "profiles/lutaml.json",
+    "profiles/moxml.json",
+    "profiles/pubid.json"
   ]
 }
