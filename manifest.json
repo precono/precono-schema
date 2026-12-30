@@ -33,6 +33,15 @@
     "profiles/glossarist.json",
     "profiles/lutaml.json",
     "profiles/moxml.json",
-    "profiles/pubid.json"
+    "profiles/pubid.json",
+    "profiles/rustc.json",
+    "profiles/clippy.json",
+    "profiles/gcc.json",
+    "profiles/clang.json",
+    "profiles/eslint.json",
+    "profiles/ruff.json",
+    "profiles/mypy.json",
+    "profiles/pyright.json",
+    "profiles/go_vet.json"
   ]
 }
