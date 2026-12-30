@@ -146,6 +146,44 @@ The vocabulary uses `@vocab` = `https://precono.org/ns/0.3#`.
   `/code` (see `profiles/README.md`), plus alias resolution.
 - **Validator keyword**: `maximum` (violation keyword `maximum`).
 
+## Federation conventions
+
+### Schema-version negotiation
+
+`negotiate_schema(offered, supported)` (a runtime helper pinned by
+`vectors/federation.json` in precono-testsuite) negotiates the schema version
+between a producer's offered versions and a consumer's supported versions:
+
+- each version is a strict `MAJOR.MINOR.PATCH` string; entries that do not
+  match that shape are ignored;
+- compatibility is by `MAJOR.MINOR` (additive minor releases are tolerated
+  through `unmapped`; consumers pin a major.minor and reject unknown majors);
+- the result is the numerically highest common `MAJOR.MINOR` formatted
+  `"<major>.<minor>"` (`0.10` > `0.9`), or `null` when no major.minor overlaps.
+
+### Signed-profile trust pins and revocation
+
+The `profile_digest` (see `profiles/README.md`) is the trust anchor for a
+signed profile. A host pins trusted keys as a map `keyid -> profile_digest`
+and maintains a revoked-key list. `profile_trust(profile, trusted_keys,
+revoked_keyids)` returns, in precedence order:
+
+1. `unsigned` — the profile has no `signature` object;
+2. `revoked` — the signature `keyid` is listed in `revoked_keyids`;
+3. `unknown_key` — the keyid is absent from `trusted_keys`;
+4. `digest_mismatch` — `profile_digest(profile)` differs from
+   `trusted_keys[keyid]` (case-insensitive hex comparison);
+5. `trusted` — the pinned digest matches.
+
+Cryptographic signature verification itself is out of scope of the data model:
+the host performs it against its key material, while the pinned digest binds
+the exact canonical profile bytes. Published profiles are listed with their
+digests in the hosted profile index at
+`https://www.precono.org/schema/0.3/profiles/index.json`
+(`{"schema_version": "0.3.0", "profiles": {"<profile>": "<profile_digest>"}}`).
+
+See `COMPATIBILITY.md` for the additive change policy and deprecation cycle.
+
 ## Cross-platform and runtime independence
 
 Normative rules (see also `precono/docs` PS 0001):

@@ -129,6 +129,14 @@ SHA-256 of the RFC 8785 canonical JSON of the profile object with the top-level
 expose `profile_digest(profile)`; signature verification is performed by the
 host with its trusted key set.
 
+The hosted profile index at
+`https://www.precono.org/schema/0.3/profiles/index.json` lists every published
+profile with its `profile_digest` for pinning. Hosts pin trusted keys
+(`keyid -> profile_digest`) and revoked key ids; the federation helper
+`profile_trust(profile, trusted_keys, revoked_keyids)` returns `unsigned`,
+`revoked`, `unknown_key`, `digest_mismatch` or `trusted` (see the schema
+README section "Federation conventions").
+
 ## Namespace ownership rules
 
 A profile fragment is validated against the metaschema, then linted for namespace
