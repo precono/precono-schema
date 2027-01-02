@@ -6,6 +6,20 @@ messages remain valid; consumers built for an older minor tolerate messages
 from a newer emitter because unknown fields are preserved in `unmapped` and
 written back on serialization.
 
+## Runtime versions
+
+Runtime package versions follow the engine version:
+`MAJOR.MINOR.PATCH` is read as
+`engine_major.engine_minor.runtime_patch`, where `engine_major.engine_minor`
+matches the schema version (`schema_version`) the runtime implements and
+`runtime_patch` increments independently for runtime releases that do not
+change the schema contract. With schema `0.3.0`, the aligned runtime releases
+are `0.3.0` (Rust reference crate and binaries, Ruby, Python, TypeScript and
+Go). A runtime patch release does not change `schema_version`; an engine
+minor release (for example `0.4.0`) starts a new runtime patch line. The
+runtime package version is not a `schema_version` value and is never written
+into messages.
+
 ## Additive (minor) changes
 
 | Change | Bump |
