@@ -223,6 +223,12 @@ locator above). 0.3.0 is additive: new optional attributes, enum values,
 schemas and targets, with unknown fields preserved in `unmapped` so older
 consumers never break on additive changes.
 
+Runtime package versions follow the engine: `MAJOR.MINOR.PATCH` is
+`engine_major.engine_minor.runtime_patch`, where the first two components
+match the schema version the runtime implements (currently `0.3`) and the
+third is an independent runtime patch. The aligned runtime releases for
+engine `0.3` are `0.3.0`.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
